@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Sans_Arabic } from "next/font/google";
 import { Header } from "@/components/header";
+import { siteName, siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const plex = IBM_Plex_Sans_Arabic({
@@ -11,8 +12,15 @@ const plex = IBM_Plex_Sans_Arabic({
 });
 
 export const metadata: Metadata = {
-  title: { default: "مرجع تحليل البيانات", template: "%s | مرجع تحليل البيانات" },
+  metadataBase: new URL(siteUrl),
+  applicationName: siteName,
+  title: { default: `${siteName} | أوامر Excel خطوة بخطوة`, template: `%s | ${siteName}` },
   description: "أوامر وخطوات Excel من مادة تحليل البيانات مع د. هبة الله حسن، مرتبة حسب المحاضرة والموضوع.",
+  keywords: ["تحليل البيانات", "Excel", "إكسيل", "Pivot Table", "Slicer", "تنظيف البيانات", "Data Analysis", "Dashboard"],
+  alternates: { canonical: "./" },
+  // العنوان والوصف بيتاخدوا تلقائيًا من كل صفحة
+  openGraph: { type: "website", locale: "ar_EG", siteName, url: "./" },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
