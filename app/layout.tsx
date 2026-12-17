@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Sans_Arabic } from "next/font/google";
+import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
-import { siteName, siteUrl } from "@/lib/site";
+import { author, siteName, siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const plex = IBM_Plex_Sans_Arabic({
@@ -14,6 +15,7 @@ const plex = IBM_Plex_Sans_Arabic({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   applicationName: siteName,
+  authors: [{ name: author.name, url: author.linkedin }],
   title: { default: `${siteName} | أوامر Excel خطوة بخطوة`, template: `%s | ${siteName}` },
   description: "أوامر وخطوات Excel من مادة تحليل البيانات مع د. هبة الله حسن، مرتبة حسب المحاضرة والموضوع.",
   keywords: ["تحليل البيانات", "Excel", "إكسيل", "Pivot Table", "Slicer", "تنظيف البيانات", "Data Analysis", "Dashboard"],
@@ -51,11 +53,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 sm:py-8">
           {children}
         </main>
-        <footer className="border-t border-line">
-          <p className="mx-auto max-w-6xl px-4 py-6 text-sm text-muted sm:px-6">
-            مادة تحليل البيانات مع د. هبة الله حسن. الخطوات مجمّعة من ملاحظات الزملاء في الجروب، ومعاها توضيحات مضافة.
-          </p>
-        </footer>
+        <Footer />
       </body>
     </html>
   );
