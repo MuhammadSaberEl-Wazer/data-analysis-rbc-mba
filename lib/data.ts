@@ -1,0 +1,622 @@
+/**
+ * محتوى الموقع كله هنا.
+ * لإضافة محاضرة: زوّد عنصر في lectures، وبعدها زوّد الأوامر في commands بنفس رقم المحاضرة.
+ *
+ * داخل النصوص:
+ *   `نص`        اسم زرار أو قيمة زي ما هي مكتوبة في Excel
+ *   {Ctrl+T}    اختصار كيبورد
+ */
+
+export type TopicId = "setup" | "clean" | "format" | "pivot" | "charts" | "interactive";
+
+export const topics: { id: TopicId; label: string }[] = [
+  { id: "setup", label: "التجهيز" },
+  { id: "clean", label: "تنظيف البيانات" },
+  { id: "format", label: "تنسيق الأرقام والتواريخ" },
+  { id: "pivot", label: "Pivot Table" },
+  { id: "charts", label: "الرسوم البيانية" },
+  { id: "interactive", label: "تقارير تفاعلية" },
+];
+
+export type Lecture = {
+  id: number;
+  name: string;
+  title: string;
+  summary: string;
+  file: string;
+  dataset: string;
+};
+
+export const lectures: Lecture[] = [
+  {
+    id: 1,
+    name: "المحاضرة الأولى",
+    title: "المقدمة والتسطيب وتنظيف البيانات",
+    summary: "تسطيب البرامج، وبعدها إصلاح الأسماء والمسافات والأرقام والتواريخ في جدول واحد.",
+    file: "1.1. Data Cleaning.xlsx",
+    dataset: "جدول رؤساء أمريكا: 45 صف فيهم أسماء ومسافات وتواريخ محتاجة تتظبط.",
+  },
+  {
+    id: 2,
+    name: "المحاضرة الثانية",
+    title: "تلخيص البيانات بـ Pivot Table",
+    summary: "حذف التكرار، وبناء تقرير إيرادات حسب الفئة والسنة والدولة.",
+    file: "1.2. Pivot Table.xlsx",
+    dataset: "مبيعات دراجات: 113,036 صف قبل حذف التكرار، و112,036 بعده.",
+  },
+  {
+    id: 3,
+    name: "المحاضرة الثالثة",
+    title: "الرسوم التفاعلية وتجهيز ملف الـ Dashboard",
+    summary: "Pivot Chart وSlicer وTimeline، وبعدها تجهيز ملف جديد قبل التحليل.",
+    file: "1.3. Excel Dashboard.xlsx",
+    dataset: "مشتري الدراجات: 1,026 صف قبل حذف التكرار، و1,000 بعده.",
+  },
+];
+
+export type Command = {
+  id: string;
+  lecture: number;
+  topic: TopicId;
+  title: string;
+  /** إمتى أستخدمه */
+  goal: string;
+  /** الاختصار أو الأداة الأساسية، بتظهر جنب العنوان */
+  keys?: string[];
+  formula?: string;
+  steps: string[];
+  example?: { before: string; after: string }[];
+  /** توضيح مضاف، مش من ملاحظات الزملاء */
+  note?: string;
+  link?: { label: string; href: string };
+  /** كلمات إضافية للبحث */
+  search?: string;
+};
+
+export const commands: Command[] = [
+  // ───────────── المحاضرة 1
+  {
+    id: "install",
+    lecture: 1,
+    topic: "setup",
+    title: "تسطيب البرامج",
+    goal: "قبل ما تبدأ، جهّز Excel وPower BI Desktop على جهازك.",
+    steps: [
+      "سطّب `Microsoft Excel` وفعّله باشتراكك.",
+      "نزّل `Power BI Desktop` من موقع مايكروسوفت، وهو مجاني.",
+      "افتح ملف المحاضرة واتأكد إنه بيفتح وبتقدر تعدّل فيه.",
+    ],
+    link: {
+      label: "صفحة تحميل Power BI Desktop",
+      href: "https://www.microsoft.com/en-us/download/details.aspx?id=58494",
+    },
+    search: "تنصيب تثبيت تحميل setup install office باور بي اي",
+  },
+  {
+    id: "name-table",
+    lecture: 1,
+    topic: "setup",
+    title: "تسمية الجدول",
+    goal: "اسم واضح للجدول يسهّل عليك تلاقيه وتستخدمه بعدين.",
+    keys: ["Ctrl+T"],
+    steps: [
+      "اقف على أي خلية جوه البيانات واضغط {Ctrl+T} وبعدها `OK`.",
+      "من تبويب `Table Design`، هتلاقي خانة `Table Name` في أقصى الشمال.",
+      "اكتب الاسم من غير مسافات، واضغط {Enter}.",
+    ],
+    example: [{ before: "Bike Sales", after: "Bike_Sales" }],
+    note: "Excel مش بيقبل المسافات في اسم الجدول. لو الاسم كلمتين، افصل بينهم بـ _",
+    search: "format as table اسم تحويل لجدول",
+  },
+  {
+    id: "proper",
+    lecture: 1,
+    topic: "clean",
+    title: "توحيد شكل الحروف",
+    goal: "لما تلاقي أسماء حروفها كلها كبيرة وأسماء كلها صغيرة.",
+    keys: ["PROPER"],
+    formula: "=PROPER(B2)",
+    steps: [
+      "اعمل `Insert` لعمود جديد جنب العمود الأصلي.",
+      "في أول خلية اكتب `=PROPER` واضغط {Tab}، وده بيفتح القوس لوحده.",
+      "اختار أول اسم في العمود الأصلي واضغط {Enter}.",
+      "كمّل المعادلة لباقي العمود، وبعدها انقل النتيجة للعمود الأصلي كقيم.",
+    ],
+    example: [
+      { before: "john adams", after: "John Adams" },
+      { before: "JAMES MONROE", after: "James Monroe" },
+    ],
+    note: "راجع الأسماء بعدها. PROPER بتحوّل McKinley لـ Mckinley، ودي محتاجة تتصلح بإيدك.",
+    search: "كابيتال سمول capital small upper lower حروف كبيرة صغيرة اسماء",
+  },
+  {
+    id: "trim",
+    lecture: 1,
+    topic: "clean",
+    title: "حذف المسافات الزيادة",
+    goal: "لما يكون فيه مسافات قبل الاسم أو أكتر من مسافة بين الكلمات.",
+    keys: ["TRIM"],
+    formula: "=TRIM(D2)",
+    steps: [
+      "اعمل عمود جديد.",
+      "اكتب `=TRIM` واضغط {Tab}.",
+      "اختار أول اسم واضغط {Enter}، وكمّل لباقي العمود.",
+      "انقل النتيجة للعمود الأصلي كقيم.",
+    ],
+    example: [
+      { before: "    Aaron Burr", after: "Aaron Burr" },
+      { before: "George    Clinton", after: "George Clinton" },
+    ],
+    note: "تقدر تعمل الخطوتين مرة واحدة: =PROPER(TRIM(B2))",
+    search: "فراغات spaces مسافة",
+  },
+  {
+    id: "paste-values",
+    lecture: 1,
+    topic: "clean",
+    title: "نقل النتيجة كقيم من غير المعادلة",
+    goal: "بعد PROPER أو TRIM، عشان ترجّع النتيجة مكان العمود الأصلي.",
+    keys: ["Paste Values (123)"],
+    steps: [
+      "حدد العمود اللي صلحته واضغط {Ctrl+C}.",
+      "اقف على أول خلية في العمود الأصلي.",
+      "كليك يمين، ومن `Paste Options` اختار الأيقونة اللي عليها `123`.",
+      "امسح العمود المساعد.",
+    ],
+    note: "لو عملت Paste عادي، المعادلة هي اللي هتتنقل، وهتضرب لما تمسح العمود المساعد.",
+    search: "لصق قيم paste special values",
+  },
+  {
+    id: "decimals",
+    lecture: 1,
+    topic: "format",
+    title: "إخفاء الكسور من الأرقام",
+    goal: "لما الأرقام تظهر زي 44.00 وإنت عايزها 44.",
+    keys: ["Ctrl+1"],
+    steps: [
+      "حدد العمود واضغط {Ctrl+1}، هتفتح شاشة `Format Cells`.",
+      "اختار `Currency`.",
+      "غيّر `Decimal places` من `2` لـ `0`.",
+      "اضغط `OK`.",
+    ],
+    example: [{ before: "$5,000.00", after: "$5,000" }],
+    note: "ده بيغيّر شكل الرقم بس. لو القيمة 44.60 هتظهر 45، لكن الحسابات هتفضل على 44.60.",
+    search: "عشري decimal currency عملة رقم صحيح",
+  },
+  {
+    id: "dates",
+    lecture: 1,
+    topic: "format",
+    title: "توحيد شكل التواريخ",
+    goal: "لما يكون فيه تواريخ مختصرة وتواريخ بالتفاصيل في نفس الجدول.",
+    keys: ["Ctrl+1"],
+    steps: [
+      "اقف على أول تاريخ.",
+      "اضغط {Ctrl+Shift+→} وبعدها {Ctrl+Shift+↓}، وكده عمودين التاريخ اتحددوا.",
+      "اضغط {Ctrl+1} واختار `Date`.",
+      "اختار الشكل اللي يناسبك واضغط `OK`.",
+    ],
+    example: [
+      { before: "44391", after: "14-Jul-2021" },
+      { before: "Wednesday, July 14, 2021", after: "14-Jul-2021" },
+    ],
+    note: "لو التاريخ ظاهر كرقم زي 44391 فده طبيعي: Excel بيخزن التاريخ كعدد أيام، والتنسيق بيرجّعه لشكله.",
+    search: "تاريخ date format",
+  },
+
+  // ───────────── المحاضرة 2
+  {
+    id: "process",
+    lecture: 2,
+    topic: "setup",
+    title: "الخطوات الستة لتحليل البيانات",
+    goal: "الترتيب اللي بنمشي عليه في أي ملف، وموجود في أول شيت في ملف المحاضرة.",
+    steps: [
+      "`Business Question`: حدد السؤال. مثلًا: تقرير إيرادات حسب الفئة والسنة والدولة.",
+      "`Get Data`: هات البيانات.",
+      "`Explore Data`: استكشفها وافهم الأعمدة.",
+      "`Prepare Data`: نضفها وجهزها.",
+      "`Analyze Data`: لخصها بـ Pivot Table.",
+      "`Present Data`: اعرضها في تقرير تفاعلي.",
+    ],
+    search: "DA process منهج مراحل",
+  },
+  {
+    id: "working-sheet",
+    lecture: 2,
+    topic: "setup",
+    title: "نسخة للشغل وتحويلها لجدول",
+    goal: "عشان البيانات الأصلية تفضل سليمة لو حصل غلط.",
+    keys: ["Ctrl+T"],
+    steps: [
+      "كليك يمين على اسم الشيت، واختار `Move or Copy`.",
+      "علّم على `Create a copy` واضغط `OK`.",
+      "سمّي النسخة `Working Sheet`.",
+      "اقف على أي خلية واضغط {Ctrl+T} وبعدها `OK`.",
+      "سمّي الجدول `Bike_Sales` واضغط {Enter}.",
+    ],
+    search: "copy sheet نسخ شيت backup",
+  },
+  {
+    id: "remove-duplicates",
+    lecture: 2,
+    topic: "clean",
+    title: "حذف الصفوف المتكررة",
+    goal: "أول خطوة بعد تحويل البيانات لجدول، عشان الإجماليات تطلع صح.",
+    keys: ["Remove Duplicates"],
+    steps: [
+      "اقف جوه الجدول وافتح تبويب `Table Design`.",
+      "اختار `Remove Duplicates`.",
+      "سيب كل الأعمدة متعلّم عليها واضغط `OK`.",
+    ],
+    example: [{ before: "113,036 صف", after: "112,036 صف" }],
+    note: "لو علّمت على عمود واحد بس، Excel هيحذف أي صف قيمته متكررة في العمود ده، حتى لو باقي الصف مختلف.",
+    search: "تكرار duplicate مكرر",
+  },
+  {
+    id: "create-pivot",
+    lecture: 2,
+    topic: "pivot",
+    title: "إنشاء Pivot Table",
+    goal: "لما تحب تلخص بيانات كتير في جدول صغير فيه اللي محتاجه بس.",
+    keys: ["Summarize with PivotTable"],
+    steps: [
+      "اقف جوه الجدول وافتح تبويب `Table Design`.",
+      "اختار `Summarize with PivotTable`.",
+      "اختار `New Worksheet` واضغط `OK`.",
+      "سمّي الشيت الجديد `Revenue Report`.",
+    ],
+    search: "بيفوت محوري تلخيص summarize",
+  },
+  {
+    id: "pivot-areas",
+    lecture: 2,
+    topic: "pivot",
+    title: "توزيع الأعمدة على مربعات الـ Pivot",
+    goal: "عشان تعرف كل عمود تحطه فين.",
+    keys: ["PivotTable Fields"],
+    steps: [
+      "اقف جوه مساحة الـ Pivot Table، هتظهر لوحة `PivotTable Fields` على اليمين.",
+      "`Filters`: البيانات اللي هتصفّي بيها التقرير كله.",
+      "`Rows`: اللي عايزه يظهر صفوف، زي الدولة.",
+      "`Columns`: اللي عايزه يظهر أعمدة، زي السنة.",
+      "`Values`: أي حاجة فيها أرقام بتتحسب، زي الإيراد.",
+      "اسحب اسم العمود من فوق وحطه في المربع المناسب.",
+    ],
+    note: "لو اللوحة اختفت، اقف على خلية جوه الـ Pivot. لو لسه مش ظاهرة، من PivotTable Analyze اختار Field List.",
+    search: "fields rows columns values filters صفوف اعمدة",
+  },
+  {
+    id: "pivot-filter",
+    lecture: 2,
+    topic: "pivot",
+    title: "تصفية التقرير بالفئة",
+    goal: "عشان التقرير يعرض منتج معين بس، زي Mountain Bikes.",
+    keys: ["Filters"],
+    steps: [
+      "اسحب `Product_Category` و`Sub_Category` لمربع `Filters`.",
+      "فوق الـ Pivot، افتح السهم جنب `Product_Category` واختار `Bikes`.",
+      "افتح السهم جنب `Sub_Category` واختار `Mountain Bikes`.",
+    ],
+    search: "فلتر filter تصفية category",
+  },
+  {
+    id: "pivot-rows",
+    lecture: 2,
+    topic: "pivot",
+    title: "عرض الدول وتحتها الولايات",
+    goal: "لما تحب تشوف الإجمالي لكل دولة وتفاصيلها تحتها.",
+    keys: ["Rows"],
+    steps: [
+      "اسحب `Country` لمربع `Rows`.",
+      "من سهم `Row Labels` اختار الدول اللي عايزها، زي أول دولتين.",
+      "اسحب `State` في `Rows` تحت `Country`، فتظهر ولايات كل دولة تحتها.",
+    ],
+    note: "الترتيب جوه مربع Rows مهم: اللي فوق هو المستوى الرئيسي.",
+    search: "country state دولة ولاية hierarchy",
+  },
+  {
+    id: "pivot-values",
+    lecture: 2,
+    topic: "pivot",
+    title: "تغيير طريقة الحساب: مجموع أو متوسط",
+    goal: "Excel بيحسب المجموع تلقائيًا، ومن هنا تغيّره لمتوسط أو أعلى قيمة.",
+    keys: ["Value Field Settings"],
+    steps: [
+      "اسحب `Revenue` لمربع `Values`، هتظهر باسم `Sum of Revenue`.",
+      "افتح السهم اللي جنبها واختار آخر اختيار، `Value Field Settings`.",
+      "اختار `Average` أو `Max`، أو ارجع لـ `Sum`.",
+      "اضغط `OK`.",
+    ],
+    search: "sum average max min count مجموع متوسط",
+  },
+  {
+    id: "pivot-format",
+    lecture: 2,
+    topic: "format",
+    title: "تنسيق أرقام الـ Pivot",
+    goal: "عشان الإيراد يظهر كعملة من غير كسور.",
+    keys: ["Number Format"],
+    steps: [
+      "افتح السهم جنب `Sum of Revenue` واختار `Value Field Settings`.",
+      "اضغط `Number Format`.",
+      "اختار `Currency` وخلي `Decimal places` بـ `0`.",
+      "اضغط `OK` مرتين.",
+    ],
+    example: [{ before: "2763157", after: "$2,763,157" }],
+    note: "التنسيق من هنا بيفضل ثابت حتى لو شكل الـ Pivot اتغيّر، بعكس تنسيق الخلايا العادي.",
+    search: "currency عملة decimal",
+  },
+  {
+    id: "refresh",
+    lecture: 2,
+    topic: "pivot",
+    title: "تحديث الـ Pivot بعد تغيير البيانات",
+    goal: "أي تعديل في الشيت الأصلي مش هيظهر في الـ Pivot غير لما تعمل Refresh.",
+    keys: ["Refresh"],
+    steps: [
+      "اقف جوه الـ Pivot Table.",
+      "افتح تبويب `PivotTable Analyze`.",
+      "اضغط `Refresh`.",
+    ],
+    note: "اختصارها Alt+F5، ولو عندك أكتر من Pivot استخدم Refresh All.",
+    search: "تحديث ريفريش",
+  },
+
+  // ───────────── المحاضرة 3
+  {
+    id: "pivot-chart",
+    lecture: 3,
+    topic: "charts",
+    title: "تحويل الـ Pivot لرسم بياني",
+    goal: "عشان تعرف مين الأعلى ومين الأقل بنظرة، بدل مقارنة الأرقام.",
+    keys: ["PivotChart"],
+    steps: [
+      "اقف جوه الـ Pivot Table وافتح `PivotTable Analyze`.",
+      "اختار `PivotChart`.",
+      "اختار نوع الرسم، وأشهرهم `Column`، واضغط `OK`.",
+    ],
+    note: "الرسم مربوط بالـ Pivot: لو غيّرت الفلتر أو الفئة، الرسم بيتغيّر معاه.",
+    search: "تشارت chart شارت رسم column",
+  },
+  {
+    id: "chart-elements",
+    lecture: 3,
+    topic: "charts",
+    title: "إضافة عناصر الرسم وتغيير شكله",
+    goal: "عنوان، وأرقام على الأعمدة، ومحاور، وألوان.",
+    keys: ["+", "Brush"],
+    steps: [
+      "حدد الرسم، هتظهر جنبه علامة `+` وعلامة الفرشة.",
+      "من `+` اختار `Axes` لإظهار المحور الرأسي أو الأفقي.",
+      "`Data Labels`: الأرقام على كل عمود.",
+      "`Data Table`: جدول صغير بالأرقام تحت المحور الأفقي.",
+      "`Gridlines`: الخطوط الخلفية ورا الأعمدة.",
+      "`Chart Title`: عنوان يعبّر عن الرسم.",
+      "من الفرشة غيّر الـ `Style` والـ `Color`.",
+    ],
+    note: "لو حطيت Data Labels، غالبًا مش محتاج Data Table ولا Gridlines. كل ما الرسم أبسط، قراءته أسهل.",
+    search: "labels title gridlines axes style لون عنوان",
+  },
+  {
+    id: "field-buttons",
+    lecture: 3,
+    topic: "charts",
+    title: "إخفاء أزرار الفلتر من الرسم",
+    goal: "عشان الرسم يبقى نضيف من غير الأزرار الرمادي اللي جواه.",
+    keys: ["Field Buttons"],
+    steps: [
+      "حدد الرسم وافتح `PivotChart Analyze`.",
+      "اضغط `Field Buttons`، آخر اختيار على اليمين.",
+    ],
+    search: "filter buttons hide اخفاء",
+  },
+  {
+    id: "slicer",
+    lecture: 3,
+    topic: "interactive",
+    title: "إضافة Slicer",
+    goal: "أزرار فلترة ظاهرة، تخلي أي حد يقدر يستخدم التقرير.",
+    keys: ["Insert Slicer"],
+    steps: [
+      "اقف جوه الـ Pivot Table وافتح `PivotTable Analyze`.",
+      "اختار `Insert Slicer`.",
+      "علّم على العمود اللي عايز تفلتر بيه، زي `Age_Group`، واضغط `OK`.",
+      "اضغط على أي اختيار، والجدول والرسم هيتغيّروا على أساسه.",
+    ],
+    note: "لاختيار أكتر من قيمة، اضغط Ctrl مع الكليك.",
+    search: "سلايسر فلتر تفاعلي interactive",
+  },
+  {
+    id: "slicer-style",
+    lecture: 3,
+    topic: "interactive",
+    title: "تعديل شكل الـ Slicer أو حذفه",
+    goal: "تغيير اللون وترتيب الأزرار جنب بعض أو تحت بعض.",
+    keys: ["Slicer"],
+    steps: [
+      "حدد الـ Slicer، هيظهر تبويب `Slicer` فوق.",
+      "غيّر الشكل من `Slicer Styles`.",
+      "غيّر عدد الأعمدة من `Columns`، والأزرار هتترتب جنب بعض.",
+      "للحذف: كليك يمين عليه واختار `Remove`.",
+    ],
+    search: "سلايسر ازالة delete remove columns",
+  },
+  {
+    id: "timeline",
+    lecture: 3,
+    topic: "interactive",
+    title: "إضافة Timeline للتواريخ",
+    goal: "شريط زمني تحدد بيه الفترة اللي عايز تركز عليها.",
+    keys: ["Insert Timeline"],
+    steps: [
+      "اقف جوه الـ Pivot Table وافتح `PivotTable Analyze`.",
+      "اختار `Insert Timeline`، وعلّم على عمود التاريخ، واضغط `OK`.",
+      "غيّر الوحدة من `Months` لـ `Quarters` أو `Years`.",
+      "اسحب على الشريط عشان تحدد الفترة.",
+    ],
+    note: "الـ Timeline بيشتغل مع أعمدة التاريخ الحقيقية بس. لو التاريخ متخزن كنص مش هيظهر في القايمة.",
+    search: "تايم لاين فترة شهر ربع سنة quarter",
+  },
+  {
+    id: "find-replace",
+    lecture: 3,
+    topic: "clean",
+    title: "تحويل الاختصارات لكلمات واضحة",
+    goal: "لما يكون العمود فيه M وS، وإنت عايزها Married وSingle.",
+    keys: ["Ctrl+H"],
+    steps: [
+      "اقف على `B2`، أول خلية في `Marital Status`.",
+      "اضغط {Ctrl+Shift+↓} لتحديد العمود.",
+      "اضغط {Ctrl+H} وافتح `Options`.",
+      "علّم على `Match case`، وخلي `Search` على `By Columns`.",
+      "في `Find what` اكتب `M`، وفي `Replace with` اكتب `Married`، واضغط `Replace All`.",
+      "كررها: `S` تبقى `Single`.",
+    ],
+    example: [
+      { before: "M", after: "Married" },
+      { before: "S", after: "Single" },
+    ],
+    note: "حدد العمود الأول، لأن M في عمود Gender معناها Male. وMatch case مهمة هناك: من غيرها، لو بدّلت F بـ Female وبعدها M بـ Male، حرف m اللي جوه Female هيتبدّل كمان.",
+    search: "replace استبدال بحث find marital gender",
+  },
+  {
+    id: "income",
+    lecture: 3,
+    topic: "format",
+    title: "تنسيق عمود الدخل",
+    goal: "تحويل Income لعملة من غير كسور.",
+    keys: ["Ctrl+1"],
+    steps: [
+      "اقف على `D2` واضغط {Ctrl+Shift+↓}.",
+      "اضغط {Ctrl+1} واختار `Currency`.",
+      "غيّر `Decimal places` من `2` لـ `0` واضغط `OK`.",
+    ],
+    example: [{ before: "$40,000.00", after: "$40,000" }],
+    search: "income دخل currency decimal",
+  },
+  {
+    id: "commute",
+    lecture: 3,
+    topic: "clean",
+    title: "ترتيب فئات المسافة",
+    goal: "عشان فئة 10+ تظهر في الآخر بدل ما تيجي في وسط الترتيب.",
+    keys: ["Ctrl+H"],
+    steps: [
+      "اقف على `J2`، أول خلية في `Commute Distance`، واضغط {Ctrl+Shift+↓}.",
+      "اضغط {Ctrl+H}.",
+      "في `Find what` اكتب `10+`، وفي `Replace with` اكتب `More than 10`.",
+      "اضغط `Replace All`.",
+    ],
+    example: [{ before: "10+ Miles", after: "More than 10 Miles" }],
+    note: "Excel بيرتب النصوص حرف بحرف، فـ 10+ بتيجي قبل 2-5. لما تبدأ بحرف بدل رقم بتنزل الآخر.",
+    search: "distance مسافة ترتيب sort miles",
+  },
+  {
+    id: "ifs",
+    lecture: 3,
+    topic: "clean",
+    title: "تقسيم الأعمار لفئات بـ IFS",
+    goal: "لما تحب تحلل حسب فئة عمرية بدل كل سن لوحده.",
+    keys: ["IFS"],
+    formula: '=IFS(L2>55,"Seniors",L2>=30,"Adults",L2<30,"Young")',
+    steps: [
+      "اعمل عمود جديد وسمّيه `Age Group`.",
+      "اكتب `=IFS` واضغط {Tab}، وبعدها {Ctrl+A} لفتح شاشة `Function Arguments`.",
+      "الشرط الأول `L2>55` ونتيجته `Seniors`.",
+      "الشرط التاني `L2>=30` ونتيجته `Adults`.",
+      "الشرط التالت `L2<30` ونتيجته `Young`.",
+      "لو خانة الشرط التالت مش ظاهرة، اضغط {Tab} لحد ما تفتح.",
+    ],
+    example: [
+      { before: "60", after: "Seniors" },
+      { before: "42", after: "Adults" },
+      { before: "26", after: "Young" },
+    ],
+    note: "IFS بتقف عند أول شرط يتحقق، فابدأ بالأكبر. لو بدأت بـ L2>=30، اللي عنده 60 هيطلع Adults. والمعادلة موجودة من Excel 2019 وMicrosoft 365 وطالع.",
+    search: "if شرط سن عمر age group فئات",
+  },
+  {
+    id: "analysis-sheet",
+    lecture: 3,
+    topic: "pivot",
+    title: "شيت التحليل",
+    goal: "بعد ما البيانات تجهز، ابدأ التحليل في شيت منفصل.",
+    keys: ["+"],
+    steps: [
+      "اضغط `+` جنب أسماء الشيتات لفتح شيت جديد.",
+      "سمّيه `Analysis Sheet`.",
+      "ارجع للجدول، واختار `Summarize with PivotTable`.",
+      "اختار `Existing Worksheet` وحدد مكان في شيت التحليل، واضغط `OK`.",
+    ],
+    search: "dashboard sheet جديد",
+  },
+];
+
+export const shortcuts: { group: string; items: { keys: string; does: string; from?: string }[] }[] = [
+  {
+    group: "اختصارات الكيبورد",
+    items: [
+      { keys: "Ctrl+T", does: "تحويل البيانات لجدول", from: "working-sheet" },
+      { keys: "Ctrl+1", does: "فتح شاشة Format Cells", from: "decimals" },
+      { keys: "Ctrl+H", does: "بحث واستبدال", from: "find-replace" },
+      { keys: "Ctrl+Shift+↓", does: "التحديد لآخر العمود", from: "dates" },
+      { keys: "Ctrl+Shift+→", does: "التحديد لآخر الصف", from: "dates" },
+      { keys: "Ctrl+A", does: "فتح Function Arguments وإنت بتكتب معادلة", from: "ifs" },
+      { keys: "Tab", does: "إكمال اسم المعادلة وفتح القوس", from: "proper" },
+    ],
+  },
+  {
+    group: "المعادلات",
+    items: [
+      { keys: "=PROPER(B2)", does: "أول حرف من كل كلمة كبير والباقي صغير", from: "proper" },
+      { keys: "=TRIM(D2)", does: "حذف المسافات الزيادة", from: "trim" },
+      {
+        keys: '=IFS(L2>55,"Seniors",L2>=30,"Adults",L2<30,"Young")',
+        does: "تقسيم الأعمار لفئات",
+        from: "ifs",
+      },
+    ],
+  },
+  {
+    group: "أماكن الأدوات",
+    items: [
+      { keys: "Table Design > Remove Duplicates", does: "حذف الصفوف المتكررة", from: "remove-duplicates" },
+      { keys: "Table Design > Summarize with PivotTable", does: "إنشاء Pivot Table", from: "create-pivot" },
+      { keys: "PivotTable Analyze > Refresh", does: "تحديث الـ Pivot", from: "refresh" },
+      { keys: "PivotTable Analyze > PivotChart", does: "إنشاء رسم بياني", from: "pivot-chart" },
+      { keys: "PivotTable Analyze > Insert Slicer", does: "إضافة أزرار فلترة", from: "slicer" },
+      { keys: "PivotTable Analyze > Insert Timeline", does: "إضافة شريط زمني", from: "timeline" },
+      { keys: "PivotChart Analyze > Field Buttons", does: "إخفاء أزرار الرسم", from: "field-buttons" },
+    ],
+  },
+];
+
+/** توحيد الكتابة العربي عشان البحث يلاقي الكلمة مهما اتكتبت */
+export function normalize(s: string) {
+  return s
+    .toLowerCase()
+    .replace(/[\u064B-\u0652\u0640`{}]/g, "")
+    .replace(/[أإآ]/g, "ا")
+    .replace(/ى/g, "ي")
+    .replace(/ة/g, "ه")
+    .replace(/\s*\+\s*/g, "+")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+const index = new Map(
+  commands.map((c) => [
+    c.id,
+    normalize(
+      [c.title, c.goal, c.keys?.join(" "), c.formula, ...c.steps, c.note, c.search].filter(Boolean).join(" "),
+    ),
+  ]),
+);
+
+export function matches(id: string, query: string) {
+  const text = index.get(id) ?? "";
+  return normalize(query)
+    .split(" ")
+    .every((w) => text.includes(w));
+}
