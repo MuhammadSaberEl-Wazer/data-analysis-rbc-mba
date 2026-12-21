@@ -8,7 +8,7 @@ export type CourseFile = {
   lectures: number[];
   /** اللي اتعمل من "قبل" لـ "بعد" */
   done: string;
-  before: Download;
+  before?: Download;
   after?: Download;
 };
 
@@ -36,9 +36,17 @@ export const courseFiles: CourseFile[] = [
     name: "1.3. Excel Dashboard",
     title: "مشتري الدراجات",
     lectures: [3, 4],
-    done: "البيانات اتجهزت، واتعمل 3 جداول Pivot، وبعدها Dashboard كامل فيه 3 رسوم و3 Slicers مربوطين بيهم.",
+    done: "البيانات اتجهزت، واتعمل 3 جداول Pivot و3 رسوم في Analysis Sheet، قبل بناء الـ Dashboard.",
     before: { href: "/downloads/1.3-excel-dashboard-before.xlsx", bytes: 74727 },
-    after: { href: "/downloads/1.3-excel-dashboard-after.xlsx", bytes: 178804 },
+    after: { href: "/downloads/1.3-excel-dashboard-after.xlsx", bytes: 159012 },
+  },
+  {
+    id: "1.3-final",
+    name: "1.3. Excel Dashboard After lecture",
+    title: "الـ Dashboard النهائي",
+    lectures: [4],
+    done: "آخر نسخة من المحاضرة الرابعة: Dashboard كامل فيه 3 رسوم و3 Slicers مربوطين بيهم.",
+    after: { href: "/downloads/1.3-excel-dashboard-final.xlsx", bytes: 178804 },
   },
   {
     id: "1.4",
