@@ -23,7 +23,6 @@ export type Lecture = {
   name: string;
   title: string;
   summary: string;
-  file: string;
   dataset: string;
 };
 
@@ -33,7 +32,6 @@ export const lectures: Lecture[] = [
     name: "المحاضرة الأولى",
     title: "المقدمة والتسطيب وتنظيف البيانات",
     summary: "تسطيب البرامج، وبعدها إصلاح الأسماء والمسافات والأرقام والتواريخ في جدول واحد.",
-    file: "1.1. Data Cleaning.xlsx",
     dataset: "جدول رؤساء أمريكا: 45 صف فيهم أسماء ومسافات وتواريخ محتاجة تتظبط.",
   },
   {
@@ -41,7 +39,6 @@ export const lectures: Lecture[] = [
     name: "المحاضرة الثانية",
     title: "تلخيص البيانات بـ Pivot Table",
     summary: "حذف التكرار، وبناء تقرير إيرادات حسب الفئة والسنة والدولة.",
-    file: "1.2. Pivot Table.xlsx",
     dataset: "مبيعات دراجات: 113,036 صف قبل حذف التكرار، و112,036 بعده.",
   },
   {
@@ -49,8 +46,14 @@ export const lectures: Lecture[] = [
     name: "المحاضرة الثالثة",
     title: "الرسوم التفاعلية وتجهيز ملف الـ Dashboard",
     summary: "Pivot Chart وSlicer وTimeline، وبعدها تجهيز ملف جديد قبل التحليل.",
-    file: "1.3. Excel Dashboard.xlsx",
     dataset: "مشتري الدراجات: 1,026 صف قبل حذف التكرار، و1,000 بعده.",
+  },
+  {
+    id: 4,
+    name: "المحاضرة الرابعة",
+    title: "التحليل وبناء الـ Dashboard",
+    summary: "إجابة أسئلة الملف الثلاثة بـ Pivot Table ورسم لكل سؤال، وبعدها بداية الـ Dashboard.",
+    dataset: "نفس بيانات مشتري الدراجات بعد التجهيز: 1,000 عميل، ومعاهم عمود Age Group.",
   },
 ];
 
@@ -551,6 +554,147 @@ export const commands: Command[] = [
     ],
     search: "dashboard sheet جديد",
   },
+
+  // ───────────── المحاضرة 4
+  {
+    id: "insert-pivot",
+    lecture: 4,
+    topic: "pivot",
+    title: "إنشاء Pivot Table من شيت التحليل",
+    goal: "طريقة تانية غير Summarize with PivotTable: تبدأ من المكان اللي عايز الجدول يظهر فيه.",
+    keys: ["Insert > PivotTable"],
+    steps: [
+      "في `Analysis Sheet`، اقف على الخلية اللي عايز الجدول يبدأ منها.",
+      "افتح تبويب `Insert` واختار `PivotTable`.",
+      "في خانة `Table/Range` اكتب اسم الجدول، زي `bike_buyers`.",
+      "أو روح لشيت البيانات، واقف على أي خلية في الجدول، واضغط {Ctrl+A}، واسم الجدول هيظهر لوحده.",
+      "اتأكد إن المكان `Existing Worksheet` واضغط `OK`.",
+    ],
+    note: "هنا بتظهر فايدة تسمية الجدول: بتكتب اسمه بدل ما تحدد البيانات كل مرة.",
+    search: "ادراج بيفوت طريقة جديدة existing table range",
+  },
+  {
+    id: "q1-pivot",
+    lecture: 4,
+    topic: "pivot",
+    title: "السؤال الأول: متوسط الدخل والشراء",
+    goal: "مقارنة متوسط دخل اللي اشترى واللي ما اشتراش، حسب الحالة الاجتماعية.",
+    keys: ["Average"],
+    steps: [
+      "اسحب `Income` لمربع `Values`.",
+      "افتح السهم جنب `Sum of Income`، واختار `Value Field Settings`، وغيّرها لـ `Average`.",
+      "اسحب `Marital Status` لمربع `Rows`.",
+      "اسحب `Purchased Bike` لمربع `Columns`.",
+    ],
+    note: "الحالة الاجتماعية اتحطت في Rows مش Filters لأنها اختيارين بس، فالمقارنة بينهم تبان على طول. النتيجة: اللي اشتروا متوسط دخلهم أعلى في الحالتين (متزوج `$60,346` مقابل `$57,492`، وأعزب `$55,760` مقابل `$51,085`).",
+    search: "income average marital status دخل متوسط متزوج اعزب",
+  },
+  {
+    id: "grand-totals",
+    lecture: 4,
+    topic: "pivot",
+    title: "إخفاء الإجماليات من الـ Pivot",
+    goal: "لما صف وعمود Grand Total مش مفيدين للمقارنة.",
+    keys: ["Grand Totals"],
+    steps: [
+      "اقف جوه الـ Pivot Table وافتح تبويب `Design`.",
+      "اختار `Grand Totals`، على الشمال.",
+      "اختار `Off for Rows and Columns`.",
+    ],
+    search: "grand total اجمالي استبعاد design",
+  },
+  {
+    id: "sort-yes-first",
+    lecture: 4,
+    topic: "pivot",
+    title: "إظهار Yes قبل No",
+    goal: "تغيير ترتيب الأعمدة في الـ Pivot، والرسم هيتغير معاه.",
+    keys: ["Sort Z to A"],
+    steps: [
+      "كليك يمين على `No` في عنوان العمود.",
+      "اختار `Sort`.",
+      "اختار `Sort Z to A`.",
+    ],
+    example: [{ before: "No | Yes", after: "Yes | No" }],
+    search: "ترتيب sort تصاعدي تنازلي",
+  },
+  {
+    id: "q1-chart",
+    lecture: 4,
+    topic: "charts",
+    title: "رسم السؤال الأول وتبسيطه",
+    goal: "Column Chart يركز على المهم بس، من غير عناصر زيادة.",
+    keys: ["PivotChart", "+"],
+    steps: [
+      "اقف جوه الـ Pivot، ومن `PivotTable Analyze` اختار `PivotChart` وبعدها `Column`.",
+      "من علامة `+` افتح `Axes` والغي `Primary Vertical`.",
+      "علّم على `Data Labels`، فالأرقام تظهر على الأعمدة بدل المحور.",
+      "الغي `Gridlines`.",
+      "علّم على `Chart Title` واكتب `Average Income vs. Purchasing`.",
+      "من `PivotChart Analyze` اضغط `Field Buttons` لإخفاء أزرار الفلتر.",
+    ],
+    search: "column chart عنوان محور gridlines تبسيط",
+  },
+  {
+    id: "series-fill",
+    lecture: 4,
+    topic: "charts",
+    title: "اختيار لون الأعمدة بنفسك",
+    goal: "لما الألوان الجاهزة في الفرشة مش مناسبة.",
+    keys: ["Fill"],
+    steps: [
+      "للألوان الجاهزة: حدد الرسم واضغط على الفرشة، وغيّر `Style` أو `Color`.",
+      "للون من اختيارك: كليك يمين على أي عمود في الرسم.",
+      "اضغط `Fill` واختار اللون.",
+    ],
+    note: "أول ضغطة على العمود بتحدد المجموعة كلها، زي كل أعمدة Yes. لو ضغطت مرة تانية هيتحدد العمود ده لوحده.",
+    search: "لون الوان color brush فرشة",
+  },
+  {
+    id: "q2-commute",
+    lecture: 4,
+    topic: "charts",
+    title: "السؤال الثاني: المسافة والشراء",
+    goal: "تأثير مسافة المشوار اليومي على شراء الدراجات، برسم Line.",
+    keys: ["Count", "Line with Markers"],
+    steps: [
+      "في نفس الشيت، سيب مسافة بعد الجدول الأول واعمل Pivot جديد بنفس الخطوات.",
+      "اسحب `Commute Distance` لمربع `Rows`، و`Purchased Bike` لمربع `Columns`.",
+      "اسحب `ID` لمربع `Values`، وغيّرها من `Sum` لـ `Count`.",
+      "الغي الـ `Grand Totals`، ورتّب `Yes` قبل `No`.",
+      "اعمل `PivotChart` واختار `Line with Markers`.",
+      "اخفي الـ `Field Buttons`، واكتب العنوان `Distance vs. Purchasing`.",
+    ],
+    note: "ID رقم، فـ Excel بيجمعه تلقائيًا، ومجموع الأرقام دي مالوش معنى. Count بيعد العملاء. النتيجة: 55% من اللي مشوارهم ميل أو أقل اشتروا، مقابل 30% من اللي أطول من 10 ميل.",
+    search: "commute distance line chart مسافة خط عدد count id",
+  },
+  {
+    id: "q3-age",
+    lecture: 4,
+    topic: "charts",
+    title: "السؤال الثالث: الفئة العمرية والشراء",
+    goal: "أي فئة عمرية بتشتري أكتر.",
+    keys: ["Count", "Column"],
+    steps: [
+      "سيب مسافة بعد الجداول الموجودة واعمل Pivot جديد.",
+      "اسحب `Age Group` لمربع `Rows`، و`Purchased Bike` لمربع `Columns`.",
+      "اسحب `ID` لمربع `Values`، وغيّرها من `Sum` لـ `Count`.",
+      "الغي الـ `Grand Totals`، ورتّب `Yes` قبل `No`.",
+      "اعمل `PivotChart` واختار `Column`.",
+    ],
+    note: "Adults أكتر فئة في العدد: 392 اشتروا من 746. عدد كل فئة مختلف، فقارن بالنسبة كمان: `Adults 53%` و`Young 42%` و`Seniors 32%`.",
+    search: "age group عمر سن فئات adults seniors young",
+  },
+  {
+    id: "dashboard-sheet",
+    lecture: 4,
+    topic: "interactive",
+    title: "بداية الـ Dashboard",
+    goal: "مرحلة Data Presentation: لوحة تفاعلية واحدة تجمع الرسوم.",
+    keys: ["+"],
+    steps: ["اضغط `+` جنب أسماء الشيتات لفتح شيت جديد.", "سمّيه `Dashboard`."],
+    search: "داشبورد لوحة عرض present presentation",
+  },
 ];
 
 export const shortcuts: { group: string; items: { keys: string; does: string; from?: string }[] }[] = [
@@ -583,6 +727,8 @@ export const shortcuts: { group: string; items: { keys: string; does: string; fr
     items: [
       { keys: "Table Design > Remove Duplicates", does: "حذف الصفوف المتكررة", from: "remove-duplicates" },
       { keys: "Table Design > Summarize with PivotTable", does: "إنشاء Pivot Table", from: "create-pivot" },
+      { keys: "Insert > PivotTable", does: "إنشاء Pivot Table من أي شيت", from: "insert-pivot" },
+      { keys: "Design > Grand Totals", does: "إخفاء إجماليات الـ Pivot", from: "grand-totals" },
       { keys: "PivotTable Analyze > Refresh", does: "تحديث الـ Pivot", from: "refresh" },
       { keys: "PivotTable Analyze > PivotChart", does: "إنشاء رسم بياني", from: "pivot-chart" },
       { keys: "PivotTable Analyze > Insert Slicer", does: "إضافة أزرار فلترة", from: "slicer" },

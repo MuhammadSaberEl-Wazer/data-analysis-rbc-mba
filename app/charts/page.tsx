@@ -35,7 +35,11 @@ export default function ChartsPage() {
       <section className="mt-12">
         <h2 className="text-xl font-semibold">مين بيشتري دراجة؟</h2>
         <p className="mt-1 mb-4 max-w-prose text-muted">
-          إجابة الأسئلة الثلاثة المكتوبة في شيت DA Process في ملف المحاضرة الثالثة، على 1,000 عميل.
+          إجابة الأسئلة الثلاثة المكتوبة في شيت DA Process في ملف المحاضرة الثالثة، على 1,000 عميل. عشان تعمل الرسوم دي بنفسك، شوف{" "}
+          <Link href="/lectures/4" className={link}>
+            المحاضرة الرابعة
+          </Link>
+          .
         </p>
         <BuyerCharts />
       </section>

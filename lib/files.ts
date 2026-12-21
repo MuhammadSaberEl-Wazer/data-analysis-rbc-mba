@@ -1,0 +1,55 @@
+export type Download = { href: string; bytes: number };
+
+export type CourseFile = {
+  id: string;
+  name: string;
+  title: string;
+  /** المحاضرات اللي اشتغلنا فيها على الملف */
+  lectures: number[];
+  /** اللي اتعمل من "قبل" لـ "بعد" */
+  done: string;
+  before: Download;
+  after?: Download;
+};
+
+export const courseFiles: CourseFile[] = [
+  {
+    id: "1.1",
+    name: "1.1. Data Cleaning",
+    title: "تنظيف البيانات",
+    lectures: [1],
+    done: "الأسماء والمسافات الزيادة اتصلحت، والرواتب والتواريخ اتنسقت، في Working Sheet.",
+    before: { href: "/downloads/1.1-data-cleaning-before.xlsx", bytes: 17798 },
+    after: { href: "/downloads/1.1-data-cleaning-after.xlsx", bytes: 21667 },
+  },
+  {
+    id: "1.2",
+    name: "1.2. Pivot Table",
+    title: "تقرير الإيرادات",
+    lectures: [2, 3],
+    done: "الصفوف المتكررة اتحذفت، واتعمل Revenue Report بـ Pivot Table ورسم و2 Slicer وTimeline.",
+    before: { href: "/downloads/1.2-pivot-table-before.xlsx", bytes: 9350770 },
+    after: { href: "/downloads/1.2-pivot-table-after.xlsx", bytes: 15610968 },
+  },
+  {
+    id: "1.3",
+    name: "1.3. Excel Dashboard",
+    title: "مشتري الدراجات",
+    lectures: [3, 4],
+    done: "البيانات اتجهزت، واتعمل 3 جداول Pivot و3 رسوم في Analysis Sheet. شيت Dashboard لسه فاضي.",
+    before: { href: "/downloads/1.3-excel-dashboard-before.xlsx", bytes: 74727 },
+    after: { href: "/downloads/1.3-excel-dashboard-after.xlsx", bytes: 159012 },
+  },
+  {
+    id: "1.4",
+    name: "1.4. Data Model",
+    title: "ربط الجداول",
+    lectures: [],
+    done: "لسه ما اشتغلناش عليه. فيه 3 شيتات: المبيعات، والفئات، وفروع كل منطقة.",
+    before: { href: "/downloads/1.4-data-model-before.xlsx", bytes: 751748 },
+  },
+];
+
+export function fileSize(bytes: number) {
+  return bytes < 1_000_000 ? `${Math.round(bytes / 1024)} KB` : `${(bytes / 1_048_576).toFixed(1)} MB`;
+}

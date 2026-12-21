@@ -9,6 +9,7 @@ const links = [
   { href: "/lectures/1", label: "المحاضرات", match: "/lectures" },
   { href: "/charts", label: "الرسوم البيانية" },
   { href: "/shortcuts", label: "الاختصارات" },
+  { href: "/files", label: "الملفات" },
 ];
 
 function toggleTheme() {

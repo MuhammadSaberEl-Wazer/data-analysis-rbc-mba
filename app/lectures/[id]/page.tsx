@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CommandList } from "@/components/command-list";
+import { FileList } from "@/components/file-list";
 import { commands, lectures } from "@/lib/data";
+import { courseFiles } from "@/lib/files";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -39,18 +41,11 @@ export default async function LecturePage({ params }: Props) {
       </nav>
       <h1 className="text-2xl font-bold text-balance sm:text-3xl">{lecture.title}</h1>
       <p className="mt-2 max-w-prose text-muted">{lecture.summary}</p>
-      <dl className="mt-6 mb-2 grid gap-x-10 gap-y-4 border-y border-line py-4 text-sm sm:grid-cols-[auto_1fr]">
-        <div>
-          <dt className="text-muted">ملف المحاضرة</dt>
-          <dd className="font-medium">
-            <bdi dir="ltr">{lecture.file}</bdi>
-          </dd>
-        </div>
-        <div>
-          <dt className="text-muted">البيانات</dt>
-          <dd className="font-medium">{lecture.dataset}</dd>
-        </div>
-      </dl>
+      <p className="mt-2 max-w-prose text-muted">{lecture.dataset}</p>
+      <section className="mt-6 mb-4">
+        <h2 className="mb-2 font-semibold">ملفات المحاضرة</h2>
+        <FileList files={courseFiles.filter((f) => f.lectures.includes(lecture.id))} />
+      </section>
       <CommandList items={commands.filter((c) => c.lecture === lecture.id)} showLecture={false} />
     </>
   );
