@@ -36,9 +36,9 @@ export const courseFiles: CourseFile[] = [
     name: "1.3. Excel Dashboard",
     title: "مشتري الدراجات",
     lectures: [3, 4],
-    done: "البيانات اتجهزت، واتعمل 3 جداول Pivot و3 رسوم في Analysis Sheet. شيت Dashboard لسه فاضي.",
+    done: "البيانات اتجهزت، واتعمل 3 جداول Pivot، وبعدها Dashboard كامل فيه 3 رسوم و3 Slicers مربوطين بيهم.",
     before: { href: "/downloads/1.3-excel-dashboard-before.xlsx", bytes: 74727 },
-    after: { href: "/downloads/1.3-excel-dashboard-after.xlsx", bytes: 159012 },
+    after: { href: "/downloads/1.3-excel-dashboard-after.xlsx", bytes: 178804 },
   },
   {
     id: "1.4",
