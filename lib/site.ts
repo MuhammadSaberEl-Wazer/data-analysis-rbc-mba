@@ -1,5 +1,8 @@
 export const siteName = "مرجع تحليل البيانات";
-export const siteUrl = "https://data-analysis-rbc-mba.vercel.app";
+
+/** Vercel بيحدد عنوان الموقع وقت الـ build، فلو العنوان اتغيّر المعاينة بتتغير معاه */
+const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+export const siteUrl = host ? `https://${host}` : "http://localhost:4837";
 
 export const author = {
   name: "محمد صابر",
