@@ -10,6 +10,8 @@ export type CourseFile = {
   done: string;
   before?: Download;
   after?: Download;
+  /** لما الدرس فيه كذا ملف مع بعض */
+  set?: { label: string; file: Download }[];
 };
 
 export const courseFiles: CourseFile[] = [
@@ -55,6 +57,19 @@ export const courseFiles: CourseFile[] = [
     lectures: [5],
     done: "3 شيتات: المبيعات، والفئات، وفروع كل منطقة، اتربطوا في المحاضرة الخامسة. لسه مفيش نسخة بعد الشغل.",
     before: { href: "/downloads/1.4-data-model-before.xlsx", bytes: 751748 },
+  },
+  {
+    id: "1.5",
+    name: "Power Pivot",
+    title: "ملفات محل الكوكيز",
+    lectures: [5],
+    done: "4 ملفات منفصلة: الكوكيز، والزباين، والأوردرات، وملف تقرير الأرباح اللي بنسحب فيه الباقي بـ Power Pivot.",
+    set: [
+      { label: "Cookie Types", file: { href: "/downloads/1.5-cookie-types.xlsx", bytes: 8127 } },
+      { label: "Customers", file: { href: "/downloads/1.5-customers.xlsx", bytes: 91320 } },
+      { label: "Orders", file: { href: "/downloads/1.5-orders.xlsx", bytes: 26971 } },
+      { label: "Profit Report", file: { href: "/downloads/1.5-profit-report.xlsx", bytes: 7453 } },
+    ],
   },
 ];
 

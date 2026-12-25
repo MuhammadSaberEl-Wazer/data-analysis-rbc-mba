@@ -61,7 +61,7 @@ export const lectures: Lecture[] = [
     name: "المحاضرة الخامسة",
     title: "ربط الجداول: Data Model وPower Pivot",
     summary: "تلخيص بيانات من أكتر من جدول في Pivot واحد، وبعدها ربط بيانات من أكتر من ملف بـ Power Pivot.",
-    dataset: "ملف 1.4: مبيعات 17,859 صف، و156 منتج في Categories، و30 فرع في Regions. وملفات محل الكوكيز في Power Pivot.",
+    dataset: "ملف 1.4: مبيعات 17,859 صف، و156 منتج في Categories، و30 فرع في Regions. ومحل الكوكيز: 6 أنواع كوكيز، و5 زباين، و700 أوردر، في 3 ملفات منفصلة.",
   },
 ];
 

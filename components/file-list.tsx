@@ -30,10 +30,13 @@ export function FileList({ files, showLectures = false }: { files: CourseFile[];
               </p>
             )}
           </div>
-          <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
+          <div className="flex shrink-0 flex-col gap-2 sm:flex-row sm:flex-wrap lg:max-w-md lg:justify-end">
             {f.before && (
               <DownloadLink file={f.before} label={f.after ? "قبل الشغل" : "الملف الأصلي"} name={f.name} />
             )}
+            {f.set?.map((s) => (
+              <DownloadLink key={s.label} file={s.file} label={s.label} name={f.title} />
+            ))}
             {f.after && <DownloadLink file={f.after} label={f.before ? "بعد الشغل" : "الملف النهائي"} name={f.name} />}
           </div>
         </li>
