@@ -52,8 +52,8 @@ export const courseFiles: CourseFile[] = [
     id: "1.4",
     name: "1.4. Data Model",
     title: "ربط الجداول",
-    lectures: [],
-    done: "لسه ما اشتغلناش عليه. فيه 3 شيتات: المبيعات، والفئات، وفروع كل منطقة.",
+    lectures: [5],
+    done: "3 شيتات: المبيعات، والفئات، وفروع كل منطقة، اتربطوا في المحاضرة الخامسة. لسه مفيش نسخة بعد الشغل.",
     before: { href: "/downloads/1.4-data-model-before.xlsx", bytes: 751748 },
   },
 ];

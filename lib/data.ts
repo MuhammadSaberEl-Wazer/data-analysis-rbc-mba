@@ -7,7 +7,7 @@
  *   {Ctrl+T}    اختصار كيبورد
  */
 
-export type TopicId = "setup" | "clean" | "format" | "pivot" | "charts" | "interactive";
+export type TopicId = "setup" | "clean" | "format" | "pivot" | "charts" | "interactive" | "model";
 
 export const topics: { id: TopicId; label: string }[] = [
   { id: "setup", label: "التجهيز" },
@@ -16,6 +16,7 @@ export const topics: { id: TopicId; label: string }[] = [
   { id: "pivot", label: "Pivot Table" },
   { id: "charts", label: "الرسوم البيانية" },
   { id: "interactive", label: "تقارير تفاعلية" },
+  { id: "model", label: "ربط الجداول" },
 ];
 
 export type Lecture = {
@@ -54,6 +55,13 @@ export const lectures: Lecture[] = [
     title: "التحليل وبناء الـ Dashboard",
     summary: "إجابة أسئلة الملف الثلاثة بـ Pivot Table ورسم لكل سؤال، وبعدها Dashboard تفاعلي يجمعهم.",
     dataset: "نفس بيانات مشتري الدراجات بعد التجهيز: 1,000 عميل، ومعاهم عمود Age Group.",
+  },
+  {
+    id: 5,
+    name: "المحاضرة الخامسة",
+    title: "ربط الجداول: Data Model وPower Pivot",
+    summary: "تلخيص بيانات من أكتر من جدول في Pivot واحد، وبعدها ربط بيانات من أكتر من ملف بـ Power Pivot.",
+    dataset: "ملف 1.4: مبيعات 17,859 صف، و156 منتج في Categories، و30 فرع في Regions. وملفات محل الكوكيز في Power Pivot.",
   },
 ];
 
@@ -791,6 +799,166 @@ export const commands: Command[] = [
     note: "القايمة بتعرض أسماء جداول الـ Pivot، زي PivotTable2، مش أسماء الرسوم. لو جدول مش ظاهر فيها، غالبًا معمول من بيانات مختلفة.",
     search: "ربط اتصال connection سلايسر تفاعلي كل الرسوم",
   },
+
+  // ───────────── المحاضرة 5
+  {
+    id: "model-tables",
+    lecture: 5,
+    topic: "model",
+    title: "تجهيز الجداول للربط",
+    goal: "الـ Data Model بيلخص من أكتر من جدول مع بعض، والـ Pivot العادي من جدول واحد. فأول خطوة إن كل شيت يبقى جدول.",
+    keys: ["Ctrl+T"],
+    steps: [
+      "في شيت `Sales` اقف على أي خلية واضغط {Ctrl+T}.",
+      "اتأكد إن `My table has headers` متعلّم عليها، واضغط `OK`.",
+      "سمّي الجدول `Sales`.",
+      "اعمل `Remove Duplicates`.",
+      "كرر نفس الخطوات مع `Categories` و`Regions`.",
+    ],
+    note: "حذف التكرار مهم جدًا في Categories وRegions، لأن الربط بيعتمد إن كل منتج وكل فرع متسجل فيهم مرة واحدة بس.",
+    search: "data model داتا مودل جداول table تسمية",
+  },
+  {
+    id: "model-pivot",
+    lecture: 5,
+    topic: "model",
+    title: "Pivot Table على الـ Data Model",
+    goal: "Pivot يقدر يشوف كل الجداول، مش الجدول اللي بدأت منه بس.",
+    keys: ["Add to Data Model"],
+    steps: [
+      "اقف في جدول `Sales` واختار `Summarize with PivotTable`.",
+      "علّم على `Add this data to the Data Model`، واضغط `OK`.",
+      "سمّي الشيت الجديد `Revenue Report`.",
+      "في لوحة الحقول على اليمين هتلاقي اختيارين جداد: `Active` و`All`.",
+      "افتح `All`، وهتلاقي باقي الجداول ظاهرة جنب `Sales`.",
+    ],
+    search: "add this data to the data model active all",
+  },
+  {
+    id: "keys",
+    lecture: 5,
+    topic: "model",
+    title: "المفتاح الأساسي والمفتاح الأجنبي",
+    goal: "قبل الربط لازم تلاقي العمود المشترك بين الجدولين، وتعرف أنهي جدول هو الأصل.",
+    keys: ["Primary Key", "Foreign Key"],
+    steps: [
+      "العمود المشترك بين `Sales` و`Categories` هو `Product`.",
+      "المنتج بيتسجل أول مرة في `Categories`، زي المخزن، وما بيتكررش. ده المفتاح الأساسي (`Primary Key`).",
+      "نفس المنتج بيتكرر في `Sales` مع كل عملية بيع. ده المفتاح الأجنبي (`Foreign Key`).",
+      "ونفس الكلام مع الفروع: `Branch` أساسي في `Regions`، وأجنبي في `Sales`.",
+    ],
+    example: [
+      { before: "Categories: Product", after: "يظهر مرة واحدة" },
+      { before: "Sales: Product", after: "يتكرر مع كل بيع" },
+    ],
+    note: "المفتاح الأساسي لازم يكون Unique، يعني ما يتكررش أبدًا. لو اتكرر، Excel مش هيعرف يربط.",
+    search: "primary foreign key مفتاح اساسي اجنبي unique عمود مشترك",
+  },
+  {
+    id: "relationships",
+    lecture: 5,
+    topic: "model",
+    title: "ربط الجداول بـ Relationships",
+    goal: "تعريف Excel إن الجداول مرتبطة ببعض عن طريق العمود المشترك.",
+    keys: ["Relationships"],
+    steps: [
+      "اقف جوه الـ Pivot، ومن `PivotTable Analyze` اختار `Relationships`.",
+      "اضغط `New`.",
+      "في `Table` اختار `Sales`، وفي `Column` اختار `Product`.",
+      "في `Related Table` اختار `Categories`، وفي `Related Column` اختار `Product`، واضغط `OK`.",
+      "اضغط `New` تاني: `Sales` و`Branch`، مع `Regions` و`Branch`.",
+    ],
+    note: "في `Table` بتختار الجدول اللي فيه المفتاح الأجنبي، وفي `Related Table` الجدول اللي فيه المفتاح الأساسي.",
+    search: "علاقات علاقة relationship ربط new related table column",
+  },
+  {
+    id: "model-report",
+    lecture: 5,
+    topic: "model",
+    title: "تقرير من أكتر من جدول",
+    goal: "إيرادات كل منطقة موزعة على الفئات، والبيانات جاية من 3 جداول.",
+    keys: ["Rows", "Columns", "Values"],
+    steps: [
+      "من جدول `Regions` اسحب `Region` لمربع `Rows`.",
+      "من جدول `Categories` اسحب `Category` لمربع `Columns`.",
+      "من جدول `Sales` اسحب `Revenue` لمربع `Values`.",
+    ],
+    note: "لو الأرقام طلعت متكررة نفس الرقم في كل الخانات، يبقى فيه علاقة ناقصة. ارجع لـ Relationships واتأكد إن العلاقتين موجودين.",
+    search: "region category revenue تقرير ايرادات منطقة فئة",
+  },
+  {
+    id: "power-pivot-enable",
+    lecture: 5,
+    topic: "model",
+    title: "تفعيل Power Pivot",
+    goal: "لما البيانات في أكتر من ملف، زي محل الكوكيز: ملف للكوكيز، وملف للزباين، وملف للأوردرات، وملف رابع لتقرير الأرباح.",
+    keys: ["COM Add-ins"],
+    steps: [
+      "افتح ملف تقرير الأرباح (`Profit Report`).",
+      "من `File` اختار `Options`، وبعدها `Add-ins` من على الشمال.",
+      "تحت، في خانة `Manage`، اختار `COM Add-ins` واضغط `Go`.",
+      "علّم على `Microsoft Power Pivot for Excel` واضغط `OK`.",
+      "هيظهر تبويب `Power Pivot` في الشريط اللي فوق.",
+    ],
+    note: "Power Pivot موجود في Microsoft 365 وبعض نسخ Office، ومش موجود في WPS. لو ما لقيتوش في القايمة، يبقى نسختك مش بتدعمه.",
+    search: "باور بيفوت power pivot تفعيل add-ins com options",
+  },
+  {
+    id: "power-pivot-window",
+    lecture: 5,
+    topic: "model",
+    title: "فتح نافذة Power Pivot وحفظ الشغل",
+    goal: "Power Pivot بيشتغل في نافذة منفصلة عن Excel.",
+    keys: ["Manage"],
+    steps: [
+      "من تبويب `Power Pivot` اختار `Manage`، وهتفتح نافذة منفصلة.",
+      "بعد كل خطوة اعمل `Save` واقفل النافذة.",
+      "عشان ترجع، افتحها بنفس الطريقة من `Manage`.",
+    ],
+    search: "manage نافذة حفظ save",
+  },
+  {
+    id: "power-pivot-import",
+    lecture: 5,
+    topic: "model",
+    title: "استيراد ملفات Excel في Power Pivot",
+    goal: "سحب بيانات الكوكيز والزباين والأوردرات من ملفاتهم لملف التقرير.",
+    keys: ["Get External Data"],
+    steps: [
+      "اقفل الملفات اللي هتسحب منها البيانات.",
+      "في نافذة Power Pivot اختار `Get External Data` وبعدها `From Other Sources`.",
+      "اختار `Excel File` واضغط `Next`.",
+      "اضغط `Browse` واختار أول ملف، `Cookies`.",
+      "علّم على `Use first row as column headers` واضغط `Next`.",
+      "علّم على الشيت اللي فيه البيانات، واضغط `Finish`.",
+      "لما تظهر رسالة `Success` اضغط `Close`.",
+      "كرر نفس الخطوات مع `Customers` و`Orders`.",
+      "اضغط `Refresh All` عشان تتأكد إن البيانات محدّثة.",
+    ],
+    note: "Power Pivot بيحفظ مسار كل ملف. لو نقلت الملفات لمكان تاني، Refresh هيفشل لحد ما تحدّث المسار.",
+    search: "استيراد import external data from other sources excel file cookies customers orders refresh",
+  },
+  {
+    id: "power-pivot-diagram",
+    lecture: 5,
+    topic: "model",
+    title: "ربط الجداول في Diagram View",
+    goal: "ربط الكوكيز والأوردرات والزباين ببعض، بسحب خط بين الأعمدة المشتركة.",
+    keys: ["Diagram View", "1 → *"],
+    steps: [
+      "من تبويب `Home` في نافذة Power Pivot اختار `Diagram View`.",
+      "رتّب الجداول: `Orders` في النص، و`Customers` في الآخر.",
+      "اسحب خط من `Product` في `Orders` لحد `Cookie Type` في `Cookies`.",
+      "اسحب خط من `Customer ID` في `Orders` لحد `Customer ID` في `Customers`.",
+      "هيظهر على الخط رقم `1` ونجمة `*`، ودي علاقة One to Many.",
+    ],
+    example: [
+      { before: "Cookies: Cookie Type", after: "1 (أساسي)" },
+      { before: "Orders: Product", after: "* (أجنبي)" },
+    ],
+    note: "اسحب من المفتاح الأجنبي للأساسي. One to Many معناها إن نوع الكوكيز متسجل مرة واحدة في Cookies، ويتكرر في أوردرات كتير.",
+    search: "diagram view one to many علاقة واحد لكثير cookie type customer id خط",
+  },
 ];
 
 export const shortcuts: { group: string; items: { keys: string; does: string; from?: string }[] }[] = [
@@ -831,6 +999,10 @@ export const shortcuts: { group: string; items: { keys: string; does: string; fr
       { keys: "PivotTable Analyze > Insert Timeline", does: "إضافة شريط زمني", from: "timeline" },
       { keys: "Slicer > Report Connections", does: "ربط الـ Slicer بكل الرسوم", from: "report-connections" },
       { keys: "View > Gridlines", does: "إخفاء خطوط الخلايا", from: "clean-canvas" },
+      { keys: "PivotTable Analyze > Relationships", does: "ربط الجداول في الـ Data Model", from: "relationships" },
+      { keys: "File > Options > Add-ins > COM Add-ins", does: "تفعيل Power Pivot", from: "power-pivot-enable" },
+      { keys: "Power Pivot > Manage", does: "فتح نافذة Power Pivot", from: "power-pivot-window" },
+      { keys: "Home > Diagram View", does: "ربط الجداول بالسحب في Power Pivot", from: "power-pivot-diagram" },
       { keys: "PivotChart Analyze > Field Buttons", does: "إخفاء أزرار الرسم", from: "field-buttons" },
     ],
   },
