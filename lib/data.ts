@@ -7,7 +7,7 @@
  *   {Ctrl+T}    اختصار كيبورد
  */
 
-export type TopicId = "setup" | "clean" | "format" | "pivot" | "charts" | "interactive" | "model";
+export type TopicId = "setup" | "clean" | "format" | "pivot" | "charts" | "interactive" | "model" | "calc";
 
 export const topics: { id: TopicId; label: string }[] = [
   { id: "setup", label: "التجهيز" },
@@ -17,6 +17,7 @@ export const topics: { id: TopicId; label: string }[] = [
   { id: "charts", label: "الرسوم البيانية" },
   { id: "interactive", label: "تقارير تفاعلية" },
   { id: "model", label: "ربط الجداول" },
+  { id: "calc", label: "حسابات وKPIs" },
 ];
 
 export type Lecture = {
@@ -62,6 +63,13 @@ export const lectures: Lecture[] = [
     title: "ربط الجداول: Data Model وPower Pivot",
     summary: "تلخيص بيانات من أكتر من جدول في Pivot واحد، وبعدها ربط بيانات من أكتر من ملف بـ Power Pivot.",
     dataset: "ملف 1.4: مبيعات 17,859 صف، و156 منتج في Categories، و30 فرع في Regions. ومحل الكوكيز: 6 أنواع كوكيز، و5 زباين، و700 أوردر، في 3 ملفات منفصلة.",
+  },
+  {
+    id: 6,
+    name: "المحاضرة السادسة",
+    title: "حسابات Power Pivot وKPIs",
+    summary: "حساب الإيراد والتكلفة والربح لكل أوردر، وMeasure وKPI لربح كل زبون، وتقرير فيه Pie Chart وSlicer. والجزء التاني من المحاضرة عن Power BI، ولسه هيتضاف.",
+    dataset: "نفس ملفات محل الكوكيز من المحاضرة الخامسة، بعد استيرادها وربطها في ملف Profit Report.",
   },
 ];
 
@@ -959,6 +967,147 @@ export const commands: Command[] = [
     note: "اسحب من المفتاح الأجنبي للأساسي. One to Many معناها إن نوع الكوكيز متسجل مرة واحدة في Cookies، ويتكرر في أوردرات كتير.",
     search: "diagram view one to many علاقة واحد لكثير cookie type customer id خط",
   },
+  // ───────────── المحاضرة 6
+  {
+    id: "calc-revenue",
+    lecture: 6,
+    topic: "calc",
+    title: "عمود محسوب: الإيراد بـ RELATED",
+    goal: "جدول Orders فيه عدد القطع بس، وسعر القطعة في جدول Cookie Types. RELATED بتجيب السعر من الجدول المربوط.",
+    keys: ["RELATED"],
+    formula: "=[Units Sold]*RELATED('Cookie Types'[Revenue Per Cookie])",
+    steps: [
+      "افتح ملف `Profit Report`، ومن تبويب `Power Pivot` اختار `Manage`. هتلاقي الـ 3 جداول: `Cookie Types` و`Customers` و`Orders`.",
+      "افتح تبويب `Orders` من تحت.",
+      "دبل كليك على `Add Column` في آخر الجدول، وغيّر اسمه لـ `Revenue`.",
+      "اضغط على أول خلية في العمود الجديد، واكتب `=`.",
+      "اضغط على أول رقم تحت `Units Sold`، وبعده اكتب `*`.",
+      "اكتب `RELATED` ودبل كليك عليها من الاقتراحات.",
+      "هتظهر أعمدة الجداول المربوطة. دبل كليك على `Revenue Per Cookie`، واقفل القوس واضغط {Enter}.",
+    ],
+    note: "الأرقام بتتملى في العمود كله لوحدها. RELATED بتشتغل بس لو العلاقة بين Orders وCookie Types معمولة في Diagram View، ولو مش معمولة هيطلعلك Error.",
+    search: "related عمود محسوب calculated column revenue ايراد add column dax",
+  },
+  {
+    id: "calc-cost",
+    lecture: 6,
+    topic: "calc",
+    title: "عمود محسوب: التكلفة",
+    goal: "تكلفة كل أوردر = عدد القطع × تكلفة القطعة.",
+    keys: ["RELATED"],
+    formula: "=[Units Sold]*RELATED('Cookie Types'[Cost Per Cookie])",
+    steps: [
+      "دبل كليك على `Add Column` وغيّر اسمه لـ `Cost`.",
+      "في أول خلية اكتب `=`، واضغط على أول رقم تحت `Units Sold`، وبعده `*`.",
+      "اكتب `RELATED` ودبل كليك، واختار `Cost Per Cookie` بدبل كليك، و{Enter}.",
+    ],
+    search: "cost تكلفة related",
+  },
+  {
+    id: "calc-profit",
+    lecture: 6,
+    topic: "calc",
+    title: "عمود محسوب: الربح",
+    goal: "ربح كل أوردر = الإيراد − التكلفة. ده اللي سؤال الملف عاوزه.",
+    formula: "=[Revenue]-[Cost]",
+    steps: [
+      "دبل كليك على `Add Column` وغيّر اسمه لـ `Profit`.",
+      "في أول خلية اكتب `=`، واضغط على أول رقم تحت `Revenue`.",
+      "اكتب `-`، واضغط على أول رقم تحت `Cost`، و{Enter}.",
+      "اعمل `Save` واقفل نافذة Power Pivot.",
+    ],
+    note: "إجمالي الربح في الأوردرات كلها `$2,717,064`.",
+    search: "profit ربح revenue cost طرح",
+  },
+  {
+    id: "measure",
+    lecture: 6,
+    topic: "calc",
+    title: "Measure: إجمالي الربح",
+    goal: "رقم محسوب واحد بيتغير مع أي فلتر أو Slicer، وبنبني عليه الـ KPI.",
+    keys: ["New Measure"],
+    formula: "=SUM(Orders[Profit])",
+    steps: [
+      "من شاشة Excel العادية: تبويب `Power Pivot` ← `Measures` ← `New Measure`.",
+      "في `Table name` اختار `Orders`.",
+      "في `Measure name` اكتب `Total Profit`.",
+      "في `Formula` اكتب `=SUM(`، ودبل كليك على `Profit` من الاقتراحات، واقفل القوس `)`.",
+      "اضغط `Check formula` تتأكد إن المعادلة سليمة.",
+      "من `Formatting Options` اختار `Currency`، أي عملة، و`Decimal places` = `0`، و`OK`.",
+    ],
+    note: "لازم تقفل القوس، وإلا المعادلة هتطلع غلط. ولو فتحت `Manage` تاني، هتلاقي الـ Measure ظاهر تحت جدول Orders في المنطقة الرمادي.",
+    search: "measure مقياس total profit sum new measure check formula currency",
+  },
+  {
+    id: "kpi",
+    lecture: 6,
+    topic: "calc",
+    title: "KPI: مين حقق هدف الربح",
+    goal: "تحدد هدف للربح، وكل زبون ياخد علامة: أخضر لو حقق الهدف، وأصفر لو قريب، وأحمر لو بعيد.",
+    keys: ["New KPI"],
+    steps: [
+      "تبويب `Power Pivot` ← `KPIs` ← `New KPI`.",
+      "في `KPI base field (value)` اختار `Total Profit`.",
+      "في `Define target value` اختار `Absolute value` واكتب `600000`.",
+      "في `Define status thresholds` عدّل الحدين: `400000` و`600000`.",
+      "`OK`.",
+    ],
+    example: [
+      { before: "600 ألف أو أكتر", after: "أخضر" },
+      { before: "من 400 لـ 600 ألف", after: "أصفر" },
+      { before: "أقل من 400 ألف", after: "أحمر" },
+    ],
+    note: "اختيار `Measure` في الـ Target معناه تقارن بـ Measure تاني، وهنا مش محتاجينه لأن الهدف رقم ثابت.",
+    search: "kpi مؤشر هدف target status threshold اخضر اصفر احمر absolute value",
+  },
+  {
+    id: "pivot-from-model",
+    lecture: 6,
+    topic: "calc",
+    title: "Pivot من الـ Data Model بحالة كل زبون",
+    goal: "تقرير ربح كل زبون، وجنب كل زبون علامة الـ KPI.",
+    keys: ["From Data Model"],
+    steps: [
+      "روح لشيت `Profit Report` الفاضي.",
+      "`Insert` ← `PivotTable` ← `From Data Model` ← `OK`.",
+      "من `Customers` اسحب `Name` لـ `Rows`.",
+      "تحت `Orders` افتح `Total Profit` (عليه علامة الـ KPI)، وعلّم على `Value` و`Status`.",
+      "هتظهر علامة قدام كل زبون: أخضر أو أصفر أو أحمر.",
+    ],
+    note: "النتيجة: ACME Bites `$828,377` وWholesome Foods `$639,675` أخضر. ABC Groceries `$523,315` وPark & Shop `$423,500` أصفر. Tres Delicious `$302,197` أحمر.",
+    search: "from data model pivot status kpi حالة زبون عميل name",
+  },
+  {
+    id: "profit-pie",
+    lecture: 6,
+    topic: "charts",
+    title: "Pie Chart لنسبة ربح كل زبون",
+    goal: "تشوف كل زبون جايب كام في المية من الربح.",
+    keys: ["Pie"],
+    steps: [
+      "إلغي الـ `Grand Totals`، ورتّب الأرباح من الأكبر للأصغر.",
+      "حوّل الـ Pivot لـ `PivotChart` من نوع `Pie`.",
+      "شيل أزرار الفلتر من `Field Buttons`، وشيل الـ `Legend`.",
+      "علّم على `Data Labels`، ومن `More Options` زوّد `Category Name` و`Percentage`.",
+    ],
+    note: "كل الخطوات دي اتشرحت قبل كده في المحاضرة التالتة والرابعة. ACME Bites لوحده حوالي `30%` من الربح.",
+    search: "pie دائري chart percentage نسبة category name data labels legend",
+  },
+  {
+    id: "cookie-slicer",
+    lecture: 6,
+    topic: "interactive",
+    title: "Slicer لأنواع الكوكيز",
+    goal: "تفلتر ربح كل زبون حسب نوع الكوكيز، والـ Slicer جاي من جدول تاني غير جدول الأرقام.",
+    keys: ["Insert Slicer"],
+    steps: [
+      "اقف على أي خلية في الـ Pivot.",
+      "`PivotTable Analyze` ← `Insert Slicer`.",
+      "افتح `All`، ومن `Cookie Types` علّم على `Cookie Type`، و`OK`.",
+    ],
+    note: "ده شغال لأن الجداول مربوطة: النوع من Cookie Types، والربح من Orders، والأسماء من Customers.",
+    search: "slicer cookie type انواع الكوكيز فلتر all",
+  },
 ];
 
 export const shortcuts: { group: string; items: { keys: string; does: string; from?: string }[] }[] = [
@@ -984,6 +1133,9 @@ export const shortcuts: { group: string; items: { keys: string; does: string; fr
         does: "تقسيم الأعمار لفئات",
         from: "ifs",
       },
+      { keys: "=[Units Sold]*RELATED('Cookie Types'[Revenue Per Cookie])", does: "جلب قيمة من جدول مربوط في Power Pivot", from: "calc-revenue" },
+      { keys: "=[Revenue]-[Cost]", does: "عمود الربح في Power Pivot", from: "calc-profit" },
+      { keys: "=SUM(Orders[Profit])", does: "Measure لإجمالي الربح", from: "measure" },
     ],
   },
   {
@@ -1003,6 +1155,9 @@ export const shortcuts: { group: string; items: { keys: string; does: string; fr
       { keys: "File > Options > Add-ins > COM Add-ins", does: "تفعيل Power Pivot", from: "power-pivot-enable" },
       { keys: "Power Pivot > Manage", does: "فتح نافذة Power Pivot", from: "power-pivot-window" },
       { keys: "Home > Diagram View", does: "ربط الجداول بالسحب في Power Pivot", from: "power-pivot-diagram" },
+      { keys: "Power Pivot > Measures > New Measure", does: "إنشاء Measure", from: "measure" },
+      { keys: "Power Pivot > KPIs > New KPI", does: "إنشاء KPI", from: "kpi" },
+      { keys: "Insert > PivotTable > From Data Model", does: "Pivot من الـ Data Model", from: "pivot-from-model" },
       { keys: "PivotChart Analyze > Field Buttons", does: "إخفاء أزرار الرسم", from: "field-buttons" },
     ],
   },

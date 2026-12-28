@@ -62,7 +62,7 @@ export const courseFiles: CourseFile[] = [
     id: "1.5",
     name: "Power Pivot",
     title: "ملفات محل الكوكيز",
-    lectures: [5],
+    lectures: [5, 6],
     done: "4 ملفات منفصلة: الكوكيز، والزباين، والأوردرات، وملف تقرير الأرباح اللي بنسحب فيه الباقي بـ Power Pivot.",
     set: [
       { label: "Cookie Types", file: { href: "/downloads/1.5-cookie-types.xlsx", bytes: 8127 } },

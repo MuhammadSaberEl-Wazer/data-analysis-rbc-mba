@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 const links = [
   { href: "/", label: "الأوامر" },
   { href: "/lectures/1", label: "المحاضرات", match: "/lectures" },
+  { href: "/tools", label: "الأدوات" },
   { href: "/charts", label: "الرسوم البيانية" },
   { href: "/shortcuts", label: "الاختصارات" },
   { href: "/files", label: "الملفات" },
