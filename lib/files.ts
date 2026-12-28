@@ -71,6 +71,14 @@ export const courseFiles: CourseFile[] = [
       { label: "Profit Report", file: { href: "/downloads/1.5-profit-report.xlsx", bytes: 7453 } },
     ],
   },
+  {
+    id: "1.6",
+    name: "Invoices Dataset",
+    title: "فواتير المبيعات",
+    lectures: [6],
+    done: "شيت واحد اسمه Invoices: 2,155 صف و11 عمود، لـ 89 شركة في 21 دولة. بنسحبه في Power BI.",
+    before: { href: "/downloads/1.6-invoices-dataset.xlsx", bytes: 131100 },
+  },
 ];
 
 export function fileSize(bytes: number) {

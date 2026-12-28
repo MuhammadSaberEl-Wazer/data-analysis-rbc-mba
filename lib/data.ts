@@ -69,8 +69,8 @@ export const lectures: Lecture[] = [
     id: 6,
     name: "المحاضرة السادسة",
     title: "حسابات Power Pivot وKPIs، وبداية Power BI",
-    summary: "حساب الإيراد والتكلفة والربح لكل أوردر، وMeasure وKPI لربح كل زبون، وتقرير فيه Pie Chart وSlicer. وبعدها أول خطوات في Power BI: تقرير جديد وحفظه.",
-    dataset: "نفس ملفات محل الكوكيز من المحاضرة الخامسة، بعد استيرادها وربطها في ملف Profit Report.",
+    summary: "حساب الإيراد والتكلفة والربح لكل أوردر، وMeasure وKPI لربح كل زبون، وتقرير فيه Pie Chart وSlicer. وبعدها أول خطوات في Power BI: تقرير جديد وحفظه، وسحب بيانات من Excel وتجهيزها بـ Power Query.",
+    dataset: "نفس ملفات محل الكوكيز من المحاضرة الخامسة. وفي Power BI: ملف Invoices Dataset، فيه 2,155 صف لفواتير مبيعات.",
   },
 ];
 
@@ -1142,6 +1142,40 @@ export const commands: Command[] = [
     note: "ملف Power BI امتداده `.pbix`. وبعد أول حفظ، احفظ كل شوية بـ {Ctrl+S}.",
     search: "save as حفظ sales report pbix recovery browse file name",
   },
+  {
+    id: "pbi-get-data",
+    lecture: 6,
+    topic: "powerbi",
+    title: "سحب البيانات من ملف Excel",
+    goal: "تجيب البيانات من ملف Excel خارجي، وتدخّلها جوه التقرير.",
+    keys: ["Get Data"],
+    steps: [
+      "اختار طريقة من التلاتة: `Get Data` ← `Excel`، أو زرار `Excel workbook` على طول، أو `Import data from Excel` من نص الصفحة الفاضية.",
+      "اختار ملف `Invoices Dataset`.",
+      "هتظهر شاشة `Navigator`. الملف فيه شيت واحد اسمه `Invoices`، علّم عليه.",
+      "لو البيانات محتاجة معالجة اختار `Transform Data`. ولو سليمة ومش محتاجة حاجة اختار `Load`.",
+    ],
+    note: "`Get Data` فيه مصادر كتير غير Excel، من برامج Microsoft ومن الإنترنت. والملف فيه `2,155` صف و`11` عمود.",
+    search: "get data excel workbook import navigator invoices load transform سحب استيراد بيانات",
+  },
+  {
+    id: "pbi-transform",
+    lecture: 6,
+    topic: "powerbi",
+    title: "Transform Data وClose & Apply",
+    goal: "تفتح البيانات في Power Query تعدّل فيها قبل ما تدخل التقرير.",
+    keys: ["Close & Apply"],
+    steps: [
+      "في شاشة `Navigator` اضغط `Transform Data`.",
+      "هتفتح شاشة `Power Query Editor`. عدّل فيها لو محتاج.",
+      "لما تخلص، اضغط `Close & Apply` فوق على الشمال.",
+      "هياخد وقت وهو بيحمّل البيانات، استنى لحد ما يخلص.",
+      "هتلاقي `Invoices` ظهر في لوحة `Data` على اليمين.",
+    ],
+    note: "`Close & Apply` بيقفل Power Query وبيحمّل البيانات بالتعديلات. ولو فتحت Power Query تاني، هتلاقي كل خطوة عملتها متسجلة في `Applied Steps`.",
+    link: { label: "يعني إيه Power Query؟", href: "/power-bi#query" },
+    search: "transform data power query editor close apply تعديل معالجة data pane",
+  },
 ];
 
 export const shortcuts: { group: string; items: { keys: string; does: string; from?: string }[] }[] = [
@@ -1193,6 +1227,8 @@ export const shortcuts: { group: string; items: { keys: string; does: string; fr
       { keys: "Power Pivot > KPIs > New KPI", does: "إنشاء KPI", from: "kpi" },
       { keys: "Insert > PivotTable > From Data Model", does: "Pivot من الـ Data Model", from: "pivot-from-model" },
       { keys: "File > Save as > Browse", does: "حفظ تقرير Power BI", from: "pbi-save" },
+      { keys: "Home > Get Data > Excel", does: "سحب بيانات من Excel لـ Power BI", from: "pbi-get-data" },
+      { keys: "Home > Close & Apply", does: "قفل Power Query وتحميل البيانات", from: "pbi-transform" },
       { keys: "PivotChart Analyze > Field Buttons", does: "إخفاء أزرار الرسم", from: "field-buttons" },
     ],
   },
