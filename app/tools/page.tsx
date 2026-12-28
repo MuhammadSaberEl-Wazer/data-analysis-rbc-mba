@@ -131,12 +131,17 @@ export default function ToolsPage() {
                       </dt>
                       <dd className="space-y-1">
                         <p className="text-[0.9375rem]">{t.what}</p>
-                        {(t.lecture || t.from) && (
+                        {(t.lecture || t.from || t.href) && (
                           <p className="flex flex-wrap gap-x-4 text-sm text-muted">
                             {t.lecture && <LectureLinks ids={[t.lecture]} />}
                             {t.from && (
                               <Link href={`/#${t.from}`} className="underline-offset-4 hover:text-accent hover:underline">
                                 الخطوات
+                              </Link>
+                            )}
+                            {t.href && (
+                              <Link href={t.href} className="underline-offset-4 hover:text-accent hover:underline">
+                                الشرح
                               </Link>
                             )}
                           </p>

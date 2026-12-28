@@ -7,7 +7,7 @@
  *   {Ctrl+T}    اختصار كيبورد
  */
 
-export type TopicId = "setup" | "clean" | "format" | "pivot" | "charts" | "interactive" | "model" | "calc";
+export type TopicId = "setup" | "clean" | "format" | "pivot" | "charts" | "interactive" | "model" | "calc" | "powerbi";
 
 export const topics: { id: TopicId; label: string }[] = [
   { id: "setup", label: "التجهيز" },
@@ -18,6 +18,7 @@ export const topics: { id: TopicId; label: string }[] = [
   { id: "interactive", label: "تقارير تفاعلية" },
   { id: "model", label: "ربط الجداول" },
   { id: "calc", label: "حسابات وKPIs" },
+  { id: "powerbi", label: "Power BI" },
 ];
 
 export type Lecture = {
@@ -67,8 +68,8 @@ export const lectures: Lecture[] = [
   {
     id: 6,
     name: "المحاضرة السادسة",
-    title: "حسابات Power Pivot وKPIs",
-    summary: "حساب الإيراد والتكلفة والربح لكل أوردر، وMeasure وKPI لربح كل زبون، وتقرير فيه Pie Chart وSlicer. والجزء التاني من المحاضرة عن Power BI، ولسه هيتضاف.",
+    title: "حسابات Power Pivot وKPIs، وبداية Power BI",
+    summary: "حساب الإيراد والتكلفة والربح لكل أوردر، وMeasure وKPI لربح كل زبون، وتقرير فيه Pie Chart وSlicer. وبعدها أول خطوات في Power BI: تقرير جديد وحفظه.",
     dataset: "نفس ملفات محل الكوكيز من المحاضرة الخامسة، بعد استيرادها وربطها في ملف Profit Report.",
   },
 ];
@@ -1108,6 +1109,39 @@ export const commands: Command[] = [
     note: "ده شغال لأن الجداول مربوطة: النوع من Cookie Types، والربح من Orders، والأسماء من Customers.",
     search: "slicer cookie type انواع الكوكيز فلتر all",
   },
+  {
+    id: "pbi-start",
+    lecture: 6,
+    topic: "powerbi",
+    title: "فتح Power BI وبدء تقرير جديد",
+    goal: "Power BI أداة لتحليل البيانات وعرض النتائج، وبيتميز عن Excel إن العرض فيه أسهل وأسرع.",
+    keys: ["Blank report"],
+    steps: [
+      "افتح `Power BI Desktop`.",
+      "أول شاشة هتسألك هتشتغل على أنهي مصدر بيانات.",
+      "اختار `Blank report` عشان تبدأ تقرير فاضي.",
+      "أو اختار مصدر زي `Excel workbook` وتعمل Import للبيانات على طول.",
+    ],
+    note: "في المحاضرة اخترنا `Blank report`. وPower BI Desktop مجاني، وبيشتغل على Windows بس.",
+    link: { label: "شرح Power BI كامل", href: "/power-bi" },
+    search: "power bi باور بي اي blank report تقرير جديد فاضي desktop excel import",
+  },
+  {
+    id: "pbi-save",
+    lecture: 6,
+    topic: "powerbi",
+    title: "حفظ تقرير Power BI أول حاجة",
+    goal: "أول خطوة قبل أي شغل: لو حصل خطأ أو البرنامج قفل، يبقى فيه ملف تقدر ترجعله (Recovery file).",
+    keys: ["Save as"],
+    steps: [
+      "`File` ← `Save as` ← `Browse`.",
+      "في `File name` اكتب `Sales report`.",
+      "سيب `Save as type` زي ما هو، واضغط `Save`.",
+      "بعد الحفظ هتلاقي فوق على الشمال علامة الحفظ، وجنبها آخر ميعاد اتحفظ فيه الملف.",
+    ],
+    note: "ملف Power BI امتداده `.pbix`. وبعد أول حفظ، احفظ كل شوية بـ {Ctrl+S}.",
+    search: "save as حفظ sales report pbix recovery browse file name",
+  },
 ];
 
 export const shortcuts: { group: string; items: { keys: string; does: string; from?: string }[] }[] = [
@@ -1158,6 +1192,7 @@ export const shortcuts: { group: string; items: { keys: string; does: string; fr
       { keys: "Power Pivot > Measures > New Measure", does: "إنشاء Measure", from: "measure" },
       { keys: "Power Pivot > KPIs > New KPI", does: "إنشاء KPI", from: "kpi" },
       { keys: "Insert > PivotTable > From Data Model", does: "Pivot من الـ Data Model", from: "pivot-from-model" },
+      { keys: "File > Save as > Browse", does: "حفظ تقرير Power BI", from: "pbi-save" },
       { keys: "PivotChart Analyze > Field Buttons", does: "إخفاء أزرار الرسم", from: "field-buttons" },
     ],
   },

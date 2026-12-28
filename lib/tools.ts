@@ -59,8 +59,8 @@ export const stages: Stage[] = [
     name: "العرض",
     en: "Visualizing",
     does: "تحويل الإجابات لرسوم وDashboard، من رسم ثابت لتقرير بيتغير مع كل اختيار.",
-    tools: ["Pivot Chart", "Slicer", "Report Connections", "Dashboard"],
-    lectures: [3, 4],
+    tools: ["Pivot Chart", "Slicer", "Report Connections", "Dashboard", "Power BI"],
+    lectures: [3, 4, 6],
   },
 ];
 
@@ -97,10 +97,12 @@ export const visualLevels: { level: string; how: string; from: string }[] = [
 
 export type Tool = {
   name: string;
-  group: "excel" | "pivot" | "visual" | "model" | "next";
+  group: "excel" | "pivot" | "visual" | "model" | "pbi";
   what: string;
   lecture?: number;
   from?: string;
+  /** صفحة شرح داخل الموقع */
+  href?: string;
 };
 
 export const toolGroups: { id: Tool["group"]; label: string }[] = [
@@ -108,7 +110,7 @@ export const toolGroups: { id: Tool["group"]; label: string }[] = [
   { id: "pivot", label: "التلخيص" },
   { id: "visual", label: "العرض والتفاعل" },
   { id: "model", label: "ربط الجداول والحسابات" },
-  { id: "next", label: "الجاي في الكورس" },
+  { id: "pbi", label: "Power BI" },
 ];
 
 export const tools: Tool[] = [
@@ -225,14 +227,30 @@ export const tools: Tool[] = [
     from: "kpi",
   },
   {
-    name: "Power Query",
-    group: "next",
-    what: "أداة لسحب البيانات وتنظيفها بخطوات بتتحفظ، فتعيدها على أي بيانات جديدة بضغطة. فولدرها موجود في درايف الكورس.",
+    name: "Power BI",
+    group: "pbi",
+    what: "مجموعة أدوات من Microsoft لتحليل البيانات وتحويلها لتقارير ولوحات تفاعلية. بتتميز عن Excel إن العرض أسهل وأسرع.",
+    lecture: 6,
+    from: "pbi-start",
+    href: "/power-bi",
   },
   {
-    name: "Power BI",
-    group: "next",
-    what: "برنامج منفصل من Microsoft للـ Dashboards. نفس فكرة Power Pivot وDAX، بس رسومه وتفاعله أقوى وتقدر تنشر التقرير أونلاين. الجزء التاني من المحاضرة السادسة.",
+    name: "Power BI Desktop",
+    group: "pbi",
+    what: "البرنامج اللي بنحلل فيه ونعمل التقارير على الكمبيوتر. مجاني.",
     lecture: 6,
+    href: "/power-bi#desktop",
+  },
+  {
+    name: "Power BI Service",
+    group: "pbi",
+    what: "منصة على الإنترنت لنشر التقارير ومشاركتها مع غيرك.",
+    href: "/power-bi#products",
+  },
+  {
+    name: "Power Query",
+    group: "pbi",
+    what: "أداة ETL: بتجيب البيانات وتنظفها وتجهزها، وخطواتها بتتحفظ وتتعاد لوحدها لما البيانات تتحدّث. موجودة في Power BI وExcel.",
+    href: "/power-bi#query",
   },
 ];

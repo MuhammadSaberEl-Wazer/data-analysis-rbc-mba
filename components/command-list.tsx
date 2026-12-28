@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowLeft, ChevronDown, ExternalLink } from "lucide-react";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { flushSync } from "react-dom";
 import { type Command, lectures, topics } from "@/lib/data";
@@ -140,17 +141,26 @@ function Item({ command: c, open, onToggle }: { command: Command; open: boolean;
           </p>
         )}
 
-        {c.link && (
-          <a
-            href={c.link.href}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex min-h-11 items-center gap-2 font-medium text-accent underline underline-offset-4"
-          >
-            {c.link.label}
-            <ExternalLink className="size-4" aria-hidden />
-          </a>
-        )}
+        {c.link &&
+          (c.link.href.startsWith("/") ? (
+            <Link
+              href={c.link.href}
+              className="inline-flex min-h-11 items-center gap-2 font-medium text-accent underline underline-offset-4"
+            >
+              {c.link.label}
+              <ArrowLeft className="size-4" aria-hidden />
+            </Link>
+          ) : (
+            <a
+              href={c.link.href}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex min-h-11 items-center gap-2 font-medium text-accent underline underline-offset-4"
+            >
+              {c.link.label}
+              <ExternalLink className="size-4" aria-hidden />
+            </a>
+          ))}
 
         <p className="text-sm text-muted">
           الموضوع: <bdi>{topics.find((t) => t.id === c.topic)?.label}</bdi>
