@@ -2,6 +2,7 @@ import { Download as DownloadIcon } from "lucide-react";
 import Link from "next/link";
 import { lectures } from "@/lib/data";
 import { type CourseFile, type Download, fileSize } from "@/lib/files";
+import { basePath } from "@/lib/site";
 
 export function FileList({ files, showLectures = false }: { files: CourseFile[]; showLectures?: boolean }) {
   return (
@@ -48,7 +49,7 @@ export function FileList({ files, showLectures = false }: { files: CourseFile[];
 function DownloadLink({ file, label, name }: { file: Download; label: string; name: string }) {
   return (
     <a
-      href={file.href}
+      href={basePath + file.href}
       download
       aria-label={`تحميل ${name}، ${label}، ${fileSize(file.bytes)}`}
       className="flex min-h-11 items-center gap-2 rounded-md border border-line px-4 text-sm font-medium hover:border-accent hover:text-accent"

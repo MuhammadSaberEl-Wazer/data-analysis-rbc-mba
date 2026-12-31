@@ -21,7 +21,14 @@ export const metadata: Metadata = {
   keywords: ["تحليل البيانات", "Excel", "إكسيل", "Pivot Table", "Slicer", "تنظيف البيانات", "Data Analysis", "Dashboard"],
   alternates: { canonical: "./" },
   // العنوان والوصف بيتاخدوا تلقائيًا من كل صفحة
-  openGraph: { type: "website", locale: "ar_EG", siteName, url: "./" },
+  openGraph: {
+    type: "website",
+    locale: "ar_EG",
+    siteName,
+    url: "./",
+    // عنوان كامل، لأن Next بيكرر الـ basePath لو الصورة جوه app
+    images: [{ url: `${siteUrl}/opengraph-image.png`, width: 1200, height: 630, alt: "مرجع تحليل البيانات: أوامر Excel خطوة بخطوة، مع د. هبة الله حسن" }],
+  },
   twitter: { card: "summary_large_image" },
 };
 
