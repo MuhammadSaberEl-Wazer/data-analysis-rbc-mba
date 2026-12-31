@@ -1386,7 +1386,7 @@ export const commands: Command[] = [
     lecture: 6,
     topic: "powerbi",
     title: "Cards لعدد الطلبات ومتوسط السعر",
-    goal: "تجاوب على سؤالين من أسئلة التقرير: `Delivered Orders` و`Average Price`، من نفس الـ Card بعد ما نسقته.",
+    goal: "تجاوب على سؤالين من أسئلة التقرير: عدد الطلبات (Delivered Orders) ومتوسط السعر (Average Price)، من نفس الـ Card بعد ما نسقته.",
     keys: ["Count", "Average"],
     steps: [
       "حدد Card إجمالي المبيعات، واعمل `Copy` وبعدها `Paste`.",

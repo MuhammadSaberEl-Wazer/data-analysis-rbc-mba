@@ -5,7 +5,7 @@ import ShortcutsPage from "@/app/shortcuts/page";
 import ToolsPage from "@/app/tools/page";
 import { LectureDoc, PartLabel } from "@/components/print-doc";
 import { lectures } from "@/lib/data";
-import { author, siteName } from "@/lib/site";
+import { author, credits, siteName } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "نسخة الطباعة",
@@ -27,11 +27,15 @@ export default function PrintAll() {
   return (
     <div className="print-doc">
       <section className="print-page flex min-h-[85vh] flex-col justify-center">
-        <p className="font-semibold text-accent">مادة تحليل البيانات مع د. هبة الله حسن</p>
+        <p className="font-semibold text-accent">مادة تحليل البيانات: د. هبة الله حسن، RB College</p>
         <h1 className="mt-2 text-4xl font-bold">{siteName}</h1>
         <p className="mt-3 max-w-prose text-lg text-muted">
-          أوامر Excel وPower BI خطوة بخطوة، مرتبة حسب المحاضرة. الخطوات مجمّعة من ملاحظات الزملاء في الجروب، ومعاها توضيحات مضافة.
+          أوامر Excel وPower BI خطوة بخطوة، مرتبة حسب المحاضرة.
         </p>
+        <div className="mt-6 max-w-prose rounded-md border border-line px-4 py-3 leading-7">
+          <p>{credits.course}</p>
+          <p>{credits.notes}</p>
+        </div>
         <h2 className="mt-10 mb-3 font-semibold">المحتوى</h2>
         <ol className="space-y-1.5">
           {parts.map((p, i) => (

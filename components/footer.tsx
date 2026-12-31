@@ -1,4 +1,4 @@
-import { author } from "@/lib/site";
+import { author, credits } from "@/lib/site";
 
 const icon = { viewBox: "0 0 24 24", fill: "currentColor", className: "size-5 shrink-0", "aria-hidden": true } as const;
 const link =
@@ -9,7 +9,7 @@ export function Footer() {
     <footer className="border-t border-line">
       <div className="mx-auto flex max-w-6xl flex-col gap-5 px-4 py-6 sm:px-6 md:flex-row md:items-center md:justify-between md:gap-10">
         <p className="max-w-prose text-sm text-muted">
-          مادة تحليل البيانات مع د. هبة الله حسن. الخطوات مجمّعة من ملاحظات الزملاء في الجروب، ومعاها توضيحات مضافة.
+          {credits.course} {credits.notes}
         </p>
         <div className="shrink-0">
           <p className="mb-2 text-sm text-muted">

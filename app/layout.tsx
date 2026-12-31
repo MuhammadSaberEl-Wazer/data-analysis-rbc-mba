@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   applicationName: siteName,
   authors: [{ name: author.name, url: author.linkedin }],
   title: { default: `${siteName} | أوامر Excel خطوة بخطوة`, template: `%s | ${siteName}` },
-  description: "أوامر وخطوات Excel من مادة تحليل البيانات مع د. هبة الله حسن، مرتبة حسب المحاضرة والموضوع.",
+  description: "أوامر وخطوات Excel وPower BI من محاضرات مادة تحليل البيانات للدكتورة هبة الله حسن، RB College، مرتبة حسب المحاضرة والموضوع.",
   keywords: ["تحليل البيانات", "Excel", "إكسيل", "Pivot Table", "Slicer", "تنظيف البيانات", "Data Analysis", "Dashboard"],
   alternates: { canonical: "./" },
   // العنوان والوصف بيتاخدوا تلقائيًا من كل صفحة

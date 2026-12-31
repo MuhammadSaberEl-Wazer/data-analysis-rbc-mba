@@ -121,14 +121,41 @@
   a {
     color: inherit;
   }
+  /* التقسيم بين الصفحات: العنوان ما يتفصلش عن اللي بعده، وأي عنصر صغير ما يتقسمش */
   h1,
   h2,
-  h3 {
+  h3,
+  h4 {
     break-after: avoid;
-  }
-  li,
-  .print-avoid {
     break-inside: avoid;
+  }
+  :is(h1, h2, h3, h4) + *,
+  :is(h1, h2, h3, h4) + p + *,
+  :is(h1, h2, h3, h4) + p + p + * {
+    break-before: avoid;
+  }
+  p,
+  li,
+  tr,
+  pre,
+  code,
+  svg,
+  img,
+  figure,
+  bdi,
+  .print-avoid,
+  .rounded-md,
+  .rounded-lg:not(:has(li, tr, article, .rounded-lg)) {
+    break-inside: avoid;
+  }
+  /* القوايم والجداول القصيرة تفضل في صفحة واحدة، والطويلة بتتقسم بين الصفوف بس */
+  :is(ul, ol):not(:has(> li:nth-child(7))),
+  table:not(:has(tr:nth-child(8))) {
+    break-inside: avoid;
+  }
+  p {
+    orphans: 3;
+    widows: 3;
   }
 }
 

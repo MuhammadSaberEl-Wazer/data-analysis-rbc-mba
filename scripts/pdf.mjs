@@ -101,6 +101,7 @@ for (const job of jobs) {
   }
   doc.setTitle(job.title, { showInWindowTitleBar: true });
   doc.setLanguage("ar");
+  doc.setSubject("محاضرات مادة تحليل البيانات للدكتورة هبة الله حسن، RB College. تجميع الزملاء في مجموعة الدراسة، وبالأخص د. خالد صلاح.");
   doc.setCreator("");
   doc.setProducer("");
   const bytes = await doc.save();
