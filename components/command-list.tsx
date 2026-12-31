@@ -28,6 +28,25 @@ export function CommandList({ items, showLecture = true }: { items: Command[]; s
     };
   }, []);
 
+  // لو حد طبع الصفحة بـ Ctrl+P، الخطوات كلها تظهر، وبعدها ترجع زي ما كانت
+  useEffect(() => {
+    let saved: ReadonlySet<string> | null = null;
+    const before = () =>
+      flushSync(() =>
+        setOpen((prev) => {
+          saved = prev;
+          return new Set(items.map((c) => c.id));
+        }),
+      );
+    const after = () => saved && setOpen(saved);
+    window.addEventListener("beforeprint", before);
+    window.addEventListener("afterprint", after);
+    return () => {
+      window.removeEventListener("beforeprint", before);
+      window.removeEventListener("afterprint", after);
+    };
+  }, [items]);
+
   const setOne = (id: string, value: boolean) =>
     setOpen((prev) => {
       if (prev.has(id) === value) return prev;

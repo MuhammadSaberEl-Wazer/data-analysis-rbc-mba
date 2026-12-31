@@ -34,7 +34,7 @@ export function RevenueDashboard() {
 
   return (
     <div className="rounded-lg border border-line bg-surface">
-      <div className="grid gap-5 border-b border-line p-4 sm:p-5 lg:grid-cols-3">
+      <div className="no-print grid gap-5 border-b border-line p-4 sm:p-5 lg:grid-cols-3">
         <Slicer title="Product_Category" options={categories} selected={cats} onChange={setCats} />
         <Slicer title="Country" options={countries} selected={places} onChange={setPlaces} />
         <Slicer title="Year" options={years} selected={span} onChange={setSpan} />

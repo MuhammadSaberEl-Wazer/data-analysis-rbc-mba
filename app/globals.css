@@ -78,11 +78,73 @@
   }
 }
 
+@page {
+  size: A4;
+  margin: 16mm 15mm;
+}
+
 @media print {
-  header,
-  footer,
+  body > header,
+  body > footer,
   aside,
   .no-print {
     display: none !important;
+  }
+  /* الطباعة دايمًا بالألوان الفاتحة وعلى خلفية بيضا */
+  :root,
+  :root[data-theme="dark"] {
+    color-scheme: light;
+    --c-page: #ffffff;
+    --c-surface: #ffffff;
+    --c-sunken: #eff1f1;
+    --c-ink: #17201c;
+    --c-muted: #59645f;
+    --c-line: #dde2e0;
+    --c-line-strong: #b9c2be;
+    --c-accent: #107c41;
+    --c-accent-soft: #e5f2ea;
+    --c-on-accent: #ffffff;
+    --c-series-1: #2a78d6;
+    --c-series-2: #eb6834;
+  }
+  html {
+    font-size: 13.5px;
+  }
+  body {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  main {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+  a {
+    color: inherit;
+  }
+  h1,
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+  li,
+  .print-avoid {
+    break-inside: avoid;
+  }
+}
+
+/* نسخة الطباعة: كل جزء يبدأ في صفحة جديدة */
+.print-page {
+  break-before: page;
+}
+.print-doc > .print-page:first-child,
+.print-lone .print-page {
+  break-before: auto;
+}
+@media screen {
+  .print-page + .print-page,
+  .print-doc > div + div,
+  .print-doc > div + section,
+  .print-doc > section + div {
+    margin-top: 4rem;
   }
 }

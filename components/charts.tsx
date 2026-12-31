@@ -156,7 +156,7 @@ export function BarList({ rows, format }: BarListProps) {
 function DataTable({ rows, series, format, rowTitle }: Pick<ColumnChartProps, "rows" | "series" | "format" | "rowTitle">) {
   const cell = "py-2 pe-4 text-start font-medium";
   return (
-    <details className="mt-3 text-sm">
+    <details className="no-print mt-3 text-sm">
       <summary className="inline-flex min-h-11 items-center font-medium text-accent underline-offset-4 hover:underline">
         عرض الأرقام في جدول
       </summary>

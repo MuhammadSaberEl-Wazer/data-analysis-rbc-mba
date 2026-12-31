@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CommandList } from "@/components/command-list";
 import { FileList } from "@/components/file-list";
+import { PdfLink, pdfs } from "@/components/pdf-link";
 import { commands, lectures } from "@/lib/data";
 import { courseFiles } from "@/lib/files";
 
@@ -42,6 +43,10 @@ export default async function LecturePage({ params }: Props) {
       <h1 className="text-2xl font-bold text-balance sm:text-3xl">{lecture.title}</h1>
       <p className="mt-2 max-w-prose text-muted">{lecture.summary}</p>
       <p className="mt-2 max-w-prose text-muted">{lecture.dataset}</p>
+      <div className="mt-4 flex flex-wrap gap-2">
+        <PdfLink file={pdfs.lecture(lecture.id)} label="تحميل المحاضرة PDF" />
+        <PdfLink file={pdfs.all} label="الموقع كله PDF" />
+      </div>
       <section className="mt-6 mb-4">
         <h2 className="mb-2 font-semibold">ملفات المحاضرة</h2>
         <FileList files={courseFiles.filter((f) => f.lectures.includes(lecture.id))} />
