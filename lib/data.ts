@@ -1366,6 +1366,38 @@ export const commands: Command[] = [
     note: "عشان تغيّر الحساب، من خانة `Value` تحت `Visualizations` افتح السهم جنب `Sales`، واختار `Average` أو `Max` أو `Min` بدل `Sum`.",
     search: "card كارت total sales اجمالي المبيعات sum average max min value رقم",
   },
+  {
+    id: "pbi-card-format",
+    lecture: 6,
+    topic: "powerbi",
+    title: "تنسيق الـ Card",
+    goal: "تخلي الـ Card واضح: شريط ملون على جنبه، ورقم كبير في النص.",
+    keys: ["Accent bar", "Callout"],
+    steps: [
+      "حدد الـ Card، وافتح `Format your visual` من تحت `Visualizations`.",
+      "من `Cards` ← `Accent bar` خلّي المكان `Left`.",
+      "من `Callout` ← `Value` كبّر الخط، وخلّي الرقم في النص، وغيّر اللي إنت عاوزه.",
+    ],
+    note: "الإجمالي في الملف حوالي `1.35M`، يعني `1,354,458.59`.",
+    search: "format card accent bar left callout value حجم الخط نص تنسيق الكارت",
+  },
+  {
+    id: "pbi-card-copies",
+    lecture: 6,
+    topic: "powerbi",
+    title: "Cards لعدد الطلبات ومتوسط السعر",
+    goal: "تجاوب على سؤالين من أسئلة التقرير: `Delivered Orders` و`Average Price`، من نفس الـ Card بعد ما نسقته.",
+    keys: ["Count", "Average"],
+    steps: [
+      "حدد Card إجمالي المبيعات، واعمل `Copy` وبعدها `Paste`.",
+      "في النسخة شيل العلامة من `Sales`، وعلّم على `Order ID`.",
+      "اتأكد إن الحساب في خانة `Value` بقى `Count`.",
+      "اعمل نسخة تانية، وشيل `Sales` وعلّم على `Unit Price`.",
+      "اتأكد إن الحساب بقى `Average`.",
+    ],
+    note: "لو Power BI حط حساب تاني، غيّره من السهم اللي جنب الحقل في خانة `Value`. والأرقام المتوقعة: `Count` بيطلع `2,155`، ومتوسط السعر حوالي `26.22`. ولاحظ إن الطلب الواحد ممكن يبقى فيه كذا منتج، فرقم الطلب متكرر: لو اخترت `Count (Distinct)` هيطلع `830` طلب.",
+    search: "card copy paste order id count عدد الطلبات delivered orders unit price average متوسط السعر distinct",
+  },
 ];
 
 export const shortcuts: { group: string; items: { keys: string; does: string; from?: string }[] }[] = [
