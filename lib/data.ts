@@ -1303,6 +1303,36 @@ export const commands: Command[] = [
     note: "لو مش لاقي أدوات التنسيق، اضغط على الشكل الأول عشان يتحدد. وفي Power BI الـ `Gridlines` بتساعدك ترص العناصر، عكس Excel اللي كنا بنخفيها فيه.",
     search: "design theme view gridlines insert shapes شكل style لون اطار text on format",
   },
+  {
+    id: "pbi-slicer",
+    lecture: 6,
+    topic: "powerbi",
+    title: "Slicer للدول في Power BI",
+    goal: "تضيف فلتر للتقرير يختار منه المستخدم الدولة.",
+    keys: ["Slicer"],
+    steps: [
+      "قبل ما تضيف أي عنصر، اضغط على أي مكان فاضي في الصفحة.",
+      "من لوحة `Visualizations` على اليمين، اختار `Slicer`. أيقونته شكلها زي فلتر.",
+      "من لوحة `Data` على اليمين، علّم على `Country`. هتظهر كل الدول اللي في البيانات.",
+    ],
+    note: "لو كان فيه عنصر متحدد وإنت بتختار، Power BI هيغيّر العنصر ده بدل ما يضيف عنصر جديد. عشان كده بتضغط على مكان فاضي الأول.",
+    search: "slicer فلتر country دولة visualizations data مكان فاضي",
+  },
+  {
+    id: "pbi-slicer-format",
+    lecture: 6,
+    topic: "powerbi",
+    title: "تنسيق الـ Slicer: Dropdown وحجم الخط",
+    goal: "تخلي الـ Slicer قائمة منسدلة بدل ما ياخد مساحة كبيرة، وتكبّر عنوانه.",
+    keys: ["Format your visual"],
+    steps: [
+      "حدد الـ Slicer.",
+      "تحت `Visualizations` اختار الأداة اللي في النص: `Format your visual`.",
+      "من `Slicer settings` اختار `Dropdown`.",
+      "من `Slicer header` غيّر حجم الخط.",
+    ],
+    search: "format your visual slicer settings dropdown قائمة منسدلة slicer header حجم الخط font",
+  },
 ];
 
 export const shortcuts: { group: string; items: { keys: string; does: string; from?: string }[] }[] = [
@@ -1360,6 +1390,8 @@ export const shortcuts: { group: string; items: { keys: string; does: string; fr
       { keys: "Transform > Format > Trim", does: "حذف المسافات الزيادة في Power Query", from: "pbi-trim" },
       { keys: "Home > Refresh", does: "تحديث بيانات Power BI من الملف الأصلي", from: "pbi-refresh" },
       { keys: "Insert > Shapes", does: "إضافة شكل لتقرير Power BI", from: "pbi-shapes" },
+      { keys: "Visualizations > Slicer", does: "إضافة Slicer في Power BI", from: "pbi-slicer" },
+      { keys: "Visualizations > Format your visual", does: "تنسيق العنصر المتحدد في Power BI", from: "pbi-slicer-format" },
       { keys: "PivotChart Analyze > Field Buttons", does: "إخفاء أزرار الرسم", from: "field-buttons" },
     ],
   },
