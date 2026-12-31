@@ -1333,6 +1333,39 @@ export const commands: Command[] = [
     ],
     search: "format your visual slicer settings dropdown قائمة منسدلة slicer header حجم الخط font",
   },
+  {
+    id: "pbi-slicer-copy",
+    lecture: 6,
+    topic: "powerbi",
+    title: "Slicer للشركة والمنتج بالنسخ",
+    goal: "تعمل باقي الفلاتر بسرعة من غير ما تعيد التنسيق كل مرة.",
+    keys: ["Copy", "Paste"],
+    steps: [
+      "اضغط على Slicer الدول اللي عملته.",
+      "`Home` ← `Copy`، وبعدها `Paste`. هتظهر نسخة جديدة منه.",
+      "اسحب النسخة جنب الأصلي، واضغط عليها.",
+      "من لوحة `Data` شيل العلامة من `Country`، وعلّم على `Company Name`.",
+      "وبنفس الخطوات اعمل Slicer لـ `Product Name`.",
+    ],
+    note: "النسخة بتاخد نفس تنسيق الأصلي (Dropdown وحجم الخط)، فمش محتاج تنسقها تاني. وكده الفلاتر التلاتة بقت جاهزة: الدولة والشركة والمنتج.",
+    search: "copy paste نسخ slicer company name product شركة منتج فلاتر",
+  },
+  {
+    id: "pbi-card",
+    lecture: 6,
+    topic: "powerbi",
+    title: "Card لإجمالي المبيعات",
+    goal: "تعرض رقم واحد مهم في التقرير، زي إجمالي المبيعات (Total Sales).",
+    keys: ["Card"],
+    steps: [
+      "اضغط على مكان فاضي في الصفحة.",
+      "من `Visualizations` اختار `Card`.",
+      "من لوحة `Data` علّم على `Sales`.",
+      "هيظهر `Sum of Sales`، وتحته الرقم الإجمالي.",
+    ],
+    note: "عشان تغيّر الحساب، من خانة `Value` تحت `Visualizations` افتح السهم جنب `Sales`، واختار `Average` أو `Max` أو `Min` بدل `Sum`.",
+    search: "card كارت total sales اجمالي المبيعات sum average max min value رقم",
+  },
 ];
 
 export const shortcuts: { group: string; items: { keys: string; does: string; from?: string }[] }[] = [
@@ -1392,6 +1425,7 @@ export const shortcuts: { group: string; items: { keys: string; does: string; fr
       { keys: "Insert > Shapes", does: "إضافة شكل لتقرير Power BI", from: "pbi-shapes" },
       { keys: "Visualizations > Slicer", does: "إضافة Slicer في Power BI", from: "pbi-slicer" },
       { keys: "Visualizations > Format your visual", does: "تنسيق العنصر المتحدد في Power BI", from: "pbi-slicer-format" },
+      { keys: "Visualizations > Card", does: "عرض رقم واحد زي إجمالي المبيعات", from: "pbi-card" },
       { keys: "PivotChart Analyze > Field Buttons", does: "إخفاء أزرار الرسم", from: "field-buttons" },
     ],
   },
