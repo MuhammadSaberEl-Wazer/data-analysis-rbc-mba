@@ -1398,6 +1398,22 @@ export const commands: Command[] = [
     note: "لو Power BI حط حساب تاني، غيّره من السهم اللي جنب الحقل في خانة `Value`. والأرقام المتوقعة: `Count` بيطلع `2,155`، ومتوسط السعر حوالي `26.22`. ولاحظ إن الطلب الواحد ممكن يبقى فيه كذا منتج، فرقم الطلب متكرر: لو اخترت `Count (Distinct)` هيطلع `830` طلب.",
     search: "card copy paste order id count عدد الطلبات delivered orders unit price average متوسط السعر distinct",
   },
+  {
+    id: "pbi-image",
+    lecture: 6,
+    topic: "powerbi",
+    title: "إضافة صورة أو أيقونة للتقرير",
+    goal: "تحط أشكال أو رسوم توضيحية في التقرير، زي أيقونة جنب كل Card.",
+    keys: ["Image"],
+    steps: [
+      "جهّز الصورة أو الأيقونة الأول، ونزّلها على جهازك.",
+      "`Insert` ← `Image`. هيرسم إطار فاضي على الصفحة.",
+      "حدد الإطار، ومن `Format image` ← `Style` اضغط `Browse`.",
+      "اختار الصورة من جهازك، وهتنزل جوه الإطار.",
+    ],
+    note: "تقدر بعدها تغيّر مقاس الإطار وتسحبه لمكانه، زي الـ Shapes.",
+    search: "insert image صورة ايقونة icon format image style browse رسوم توضيحية",
+  },
 ];
 
 export const shortcuts: { group: string; items: { keys: string; does: string; from?: string }[] }[] = [
@@ -1458,6 +1474,7 @@ export const shortcuts: { group: string; items: { keys: string; does: string; fr
       { keys: "Visualizations > Slicer", does: "إضافة Slicer في Power BI", from: "pbi-slicer" },
       { keys: "Visualizations > Format your visual", does: "تنسيق العنصر المتحدد في Power BI", from: "pbi-slicer-format" },
       { keys: "Visualizations > Card", does: "عرض رقم واحد زي إجمالي المبيعات", from: "pbi-card" },
+      { keys: "Insert > Image", does: "إضافة صورة لتقرير Power BI", from: "pbi-image" },
       { keys: "PivotChart Analyze > Field Buttons", does: "إخفاء أزرار الرسم", from: "field-buttons" },
     ],
   },
