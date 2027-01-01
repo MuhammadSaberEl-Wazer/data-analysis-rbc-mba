@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { commands } from "@/lib/data";
+import { commands, lectures } from "@/lib/data";
 import { desktopStages, etl, fromExcel, products, queryFeatures } from "@/lib/power-bi";
 
 export const metadata: Metadata = {
@@ -156,8 +156,8 @@ export default function PowerBIPage() {
       </section>
 
       <section aria-labelledby="steps" className="mt-12">
-        <H2 id="steps" sub="الخطوات العملية اللي اتشرحت لحد دلوقتي. اضغط على أي خطوة تفتحها كاملة.">
-          5. أول خطوات في البرنامج
+        <H2 id="steps" sub="الخطوات العملية اللي اتشرحت لحد دلوقتي في المحاضرات. اضغط على أي خطوة تفتحها كاملة.">
+          5. الخطوات في البرنامج
         </H2>
         <ol className="divide-y divide-line overflow-hidden rounded-lg border border-line bg-surface">
           {firstSteps.map((c, i) => (
@@ -166,7 +166,8 @@ export default function PowerBIPage() {
                 <span className="text-sm text-muted">{i + 1}.</span>
                 <span>
                   <span className="block font-medium">{c.title}</span>
-                  <span className="text-sm text-muted">{c.goal}</span>
+                  <span className="block text-sm text-muted">{c.goal}</span>
+                  <span className="text-xs text-muted">{lectures.find((l) => l.id === c.lecture)?.name}</span>
                 </span>
               </Link>
             </li>

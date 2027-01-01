@@ -43,8 +43,8 @@ export const stages: Stage[] = [
     name: "تنظيف البيانات",
     en: "Data Cleaning",
     does: "لو محتاجة بس: حذف التكرار، وتوحيد الكتابة، وتظبيط الأرقام والتواريخ.",
-    tools: ["Table", "Remove Duplicates", "Find & Replace"],
-    lectures: [1, 2, 3],
+    tools: ["Table", "Remove Duplicates", "Find & Replace", "Power Query"],
+    lectures: [1, 2, 3, 7],
   },
   {
     id: "analysis",
@@ -60,7 +60,7 @@ export const stages: Stage[] = [
     en: "Visualizing",
     does: "تحويل الإجابات لرسوم وDashboard، من رسم ثابت لتقرير بيتغير مع كل اختيار.",
     tools: ["Pivot Chart", "Slicer", "Report Connections", "Dashboard", "Power BI"],
-    lectures: [3, 4, 6],
+    lectures: [3, 4, 6, 7],
   },
 ];
 
@@ -251,6 +251,8 @@ export const tools: Tool[] = [
     name: "Power Query",
     group: "pbi",
     what: "أداة ETL: بتجيب البيانات وتنظفها وتجهزها، وخطواتها بتتحفظ وتتعاد لوحدها لما البيانات تتحدّث. موجودة في Power BI وExcel.",
+    lecture: 7,
+    from: "pbi-applied-steps",
     href: "/power-bi#query",
   },
 ];

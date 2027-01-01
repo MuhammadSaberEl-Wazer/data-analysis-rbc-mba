@@ -69,8 +69,15 @@ export const lectures: Lecture[] = [
     id: 6,
     name: "المحاضرة السادسة",
     title: "حسابات Power Pivot وKPIs، وبداية Power BI",
-    summary: "حساب الإيراد والتكلفة والربح لكل أوردر، وMeasure وKPI لربح كل زبون، وتقرير فيه Pie Chart وSlicer. وبعدها أول خطوات في Power BI: تقرير جديد وحفظه، وسحب بيانات من Excel وتنضيفها بـ Power Query، وبداية بناء التقرير.",
+    summary: "حساب الإيراد والتكلفة والربح لكل أوردر، وMeasure وKPI لربح كل زبون، وتقرير فيه Pie Chart وSlicer. وبعدها أول خطوات في Power BI: تقرير جديد وحفظه، وسحب بيانات من Excel وتجهيزها بـ Power Query.",
     dataset: "نفس ملفات محل الكوكيز من المحاضرة الخامسة. وفي Power BI: ملف Invoices Dataset، فيه 2,155 صف لفواتير مبيعات.",
+  },
+  {
+    id: 7,
+    name: "المحاضرة السابعة",
+    title: "تنضيف البيانات في Power Query، وبناء أول تقرير في Power BI",
+    summary: "Applied Steps، وحذف التكرار والمسافات بـ Power Query، والتنضيف اللي بيتكرر لوحده مع Refresh. وبعدها أسئلة التقرير، وتجهيز الصفحة، وSlicers للدولة والشركة والمنتج، وCards لإجمالي المبيعات وعدد الطلبات ومتوسط السعر.",
+    dataset: "ملف Invoices Dataset من المحاضرة السادسة: 2,155 صف لفواتير مبيعات، لـ 89 شركة في 21 دولة.",
   },
 ];
 
@@ -1178,7 +1185,7 @@ export const commands: Command[] = [
   },
   {
     id: "pbi-applied-steps",
-    lecture: 6,
+    lecture: 7,
     topic: "powerbi",
     title: "Applied Steps: كل خطوة بتتسجل",
     goal: "تعرف إيه اللي Power Query عمله في البيانات لوحده، وإيه اللي إنت عملته.",
@@ -1195,7 +1202,7 @@ export const commands: Command[] = [
   },
   {
     id: "pbi-remove-duplicates",
-    lecture: 6,
+    lecture: 7,
     topic: "powerbi",
     title: "حذف التكرار في Power Query",
     goal: "تشيل الصفوف المتكررة، زي ما عملنا في Excel.",
@@ -1209,7 +1216,7 @@ export const commands: Command[] = [
   },
   {
     id: "pbi-trim",
-    lecture: 6,
+    lecture: 7,
     topic: "powerbi",
     title: "حذف المسافات الزيادة بـ Trim",
     goal: "تتأكد إن الأسماء مكتوبة صح ومفيهاش مسافات زيادة.",
@@ -1223,7 +1230,7 @@ export const commands: Command[] = [
   },
   {
     id: "pbi-refresh",
-    lecture: 6,
+    lecture: 7,
     topic: "powerbi",
     title: "التنضيف بيتكرر لوحده مع Refresh",
     goal: "تفهم أهم ميزة في Power Query: الخطوات بتتسجل مرة، وبتتطبق تاني لوحدها كل ما البيانات تتحدث.",
@@ -1238,7 +1245,7 @@ export const commands: Command[] = [
   },
   {
     id: "pbi-questions",
-    lecture: 6,
+    lecture: 7,
     topic: "powerbi",
     title: "أسئلة التقرير والفلاتر",
     goal: "قبل ما تصمم التقرير، تحدد الأسئلة اللي عاوز البيانات تجاوب عليها، والفلاتر اللي المستخدم هيحتاجها.",
@@ -1257,7 +1264,7 @@ export const commands: Command[] = [
   },
   {
     id: "pbi-table-view",
-    lecture: 6,
+    lecture: 7,
     topic: "powerbi",
     title: "Table View: تنسيق الأرقام والتواريخ",
     goal: "قبل ما تبني التقرير، تعرف الأدوات اللي في البرنامج: فوق وعلى اليمين وعلى الشمال.",
@@ -1273,7 +1280,7 @@ export const commands: Command[] = [
   },
   {
     id: "pbi-report-view",
-    lecture: 6,
+    lecture: 7,
     topic: "powerbi",
     title: "Report View وصفحات التقرير",
     goal: "تجهز الصفحة اللي هتبني عليها التقرير.",
@@ -1287,7 +1294,7 @@ export const commands: Command[] = [
   },
   {
     id: "pbi-shapes",
-    lecture: 6,
+    lecture: 7,
     topic: "powerbi",
     title: "تصميم الصفحة وإضافة Shapes",
     goal: "تختار شكل التقرير، وتبدأ تحط عناصر على الصفحة.",
@@ -1305,7 +1312,7 @@ export const commands: Command[] = [
   },
   {
     id: "pbi-slicer",
-    lecture: 6,
+    lecture: 7,
     topic: "powerbi",
     title: "Slicer للدول في Power BI",
     goal: "تضيف فلتر للتقرير يختار منه المستخدم الدولة.",
@@ -1320,7 +1327,7 @@ export const commands: Command[] = [
   },
   {
     id: "pbi-slicer-format",
-    lecture: 6,
+    lecture: 7,
     topic: "powerbi",
     title: "تنسيق الـ Slicer: Dropdown وحجم الخط",
     goal: "تخلي الـ Slicer قائمة منسدلة بدل ما ياخد مساحة كبيرة، وتكبّر عنوانه.",
@@ -1335,7 +1342,7 @@ export const commands: Command[] = [
   },
   {
     id: "pbi-slicer-copy",
-    lecture: 6,
+    lecture: 7,
     topic: "powerbi",
     title: "Slicer للشركة والمنتج بالنسخ",
     goal: "تعمل باقي الفلاتر بسرعة من غير ما تعيد التنسيق كل مرة.",
@@ -1352,7 +1359,7 @@ export const commands: Command[] = [
   },
   {
     id: "pbi-card",
-    lecture: 6,
+    lecture: 7,
     topic: "powerbi",
     title: "Card لإجمالي المبيعات",
     goal: "تعرض رقم واحد مهم في التقرير، زي إجمالي المبيعات (Total Sales).",
@@ -1368,7 +1375,7 @@ export const commands: Command[] = [
   },
   {
     id: "pbi-card-format",
-    lecture: 6,
+    lecture: 7,
     topic: "powerbi",
     title: "تنسيق الـ Card",
     goal: "تخلي الـ Card واضح: شريط ملون على جنبه، ورقم كبير في النص.",
@@ -1383,7 +1390,7 @@ export const commands: Command[] = [
   },
   {
     id: "pbi-card-copies",
-    lecture: 6,
+    lecture: 7,
     topic: "powerbi",
     title: "Cards لعدد الطلبات ومتوسط السعر",
     goal: "تجاوب على سؤالين من أسئلة التقرير: عدد الطلبات (Delivered Orders) ومتوسط السعر (Average Price)، من نفس الـ Card بعد ما نسقته.",
@@ -1400,7 +1407,7 @@ export const commands: Command[] = [
   },
   {
     id: "pbi-image",
-    lecture: 6,
+    lecture: 7,
     topic: "powerbi",
     title: "إضافة صورة أو أيقونة للتقرير",
     goal: "تحط أشكال أو رسوم توضيحية في التقرير، زي أيقونة جنب كل Card.",
